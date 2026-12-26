@@ -8,7 +8,7 @@ async function joinWithVoice(page: Page, name: string, code: string) {
   await page.getByLabel("Nama panggilan").fill(name);
   await page.getByLabel("Kode room bersama").fill(code);
   const responsePromise = page.waitForResponse((response) => response.url().endsWith("/api/join"));
-  await page.getByRole("button", { name: "Masuk room berdua" }).click();
+  await page.getByRole("button", { name: "Masuk room", exact: true }).click();
   const response = await responsePromise;
   const payload = await response.json() as { roomId: string };
   await expect(page.getByRole("button", { name: "Matikan mikrofon" })).toBeVisible();

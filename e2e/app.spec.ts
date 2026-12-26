@@ -26,7 +26,7 @@ async function join(page: Page, name: string, code: string) {
   await page.goto("/");
   await page.getByLabel("Nama panggilan").fill(name);
   await page.getByLabel("Kode room bersama").fill(code);
-  await page.getByRole("button", { name: "Masuk room berdua" }).click();
+  await page.getByRole("button", { name: "Masuk room", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Room perjalanan kalian." })).toBeVisible();
   await expect(page.getByText("Room online", { exact: true })).toBeVisible();
 }
@@ -40,16 +40,18 @@ async function setRange(page: Page, label: string, value: number) {
   }, value);
 }
 
-test("two riders share presence, upload, playback, seek, and removal", async ({ browser, request }) => {
+test("three riders share presence, upload, playback, seek, and removal", async ({ browser, request }) => {
   const invalid = await request.post("/api/join", { data: { name: "Rider", roomCode: "bad" } });
   expect(invalid.status()).toBe(400);
 
   const contextA = await browser.newContext();
   const contextB = await browser.newContext();
+  const contextC = await browser.newContext();
   const riderA = await contextA.newPage();
   const riderB = await contextB.newPage();
+  const riderC = await contextC.newPage();
   const browserErrors: string[] = [];
-  for (const page of [riderA, riderB]) {
+  for (const page of [riderA, riderB, riderC]) {
     page.on("console", (message) => {
       if (message.type() === "error") browserErrors.push(message.text());
     });
@@ -63,6 +65,11 @@ test("two riders share presence, upload, playback, seek, and removal", async ({ 
   await join(riderB, "Rider B", code);
   await expect(riderA.getByText("Rider B", { exact: true })).toBeVisible();
   await expect(riderB.getByText("Rider A", { exact: true })).toBeVisible();
+  await join(riderC, "Rider C", code);
+  await expect(riderA.getByText("Rider C", { exact: true })).toBeVisible();
+  await expect(riderB.getByText("Rider C", { exact: true })).toBeVisible();
+  await expect(riderC.getByText("Rider A", { exact: true })).toBeVisible();
+  await expect(riderC.getByText("Rider B", { exact: true })).toBeVisible();
 
   await riderA.getByLabel("Pilih lagu", { exact: true }).setInputFiles({
     name: "ride.wav",
@@ -71,19 +78,25 @@ test("two riders share presence, upload, playback, seek, and removal", async ({ 
   });
   await expect(riderA.getByRole("heading", { name: "ride.wav" })).toBeVisible();
   await expect(riderB.getByRole("heading", { name: "ride.wav" })).toBeVisible();
+  await expect(riderC.getByRole("heading", { name: "ride.wav" })).toBeVisible();
 
-  await riderA.getByRole("button", { name: "Putar untuk berdua" }).click();
+  await riderA.getByRole("button", { name: "Putar untuk semua" }).click();
   const playOnB = riderB.getByRole("button", { name: "Putar di HP ini" });
   if (await playOnB.isVisible()) await playOnB.click();
+  const playOnC = riderC.getByRole("button", { name: "Putar di HP ini" });
+  if (await playOnC.isVisible()) await playOnC.click();
   await expect.poll(() => riderA.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).currentTime)).toBeGreaterThan(0);
   await expect.poll(() => riderB.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).currentTime)).toBeGreaterThan(0);
+  await expect.poll(() => riderC.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).currentTime)).toBeGreaterThan(0);
 
-  await riderA.getByRole("button", { name: "Jeda untuk berdua" }).click();
+  await riderA.getByRole("button", { name: "Jeda untuk semua" }).click();
   await expect.poll(() => riderA.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).paused)).toBe(true);
   await expect.poll(() => riderB.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).paused)).toBe(true);
+  await expect.poll(() => riderC.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).paused)).toBe(true);
 
   await setRange(riderA, "Posisi lagu", 1.5);
   await expect.poll(() => riderB.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).currentTime)).toBeGreaterThan(1.3);
+  await expect.poll(() => riderC.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).currentTime)).toBeGreaterThan(1.3);
   await setRange(riderA, "Volume di HP ini", 0.35);
   await expect.poll(() => riderA.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).volume)).toBe(0.35);
 
@@ -91,14 +104,19 @@ test("two riders share presence, upload, playback, seek, and removal", async ({ 
   await riderA.getByRole("button", { name: "Hapus lagu" }).click();
   await expect(riderA.getByRole("heading", { name: "Belum ada lagu." })).toBeVisible();
   await expect(riderB.getByRole("heading", { name: "Belum ada lagu." })).toBeVisible();
+  await expect(riderC.getByRole("heading", { name: "Belum ada lagu." })).toBeVisible();
 
   await riderB.getByRole("button", { name: "Keluar room" }).click();
-  await expect(riderB.getByRole("button", { name: "Masuk room berdua" })).toBeVisible();
+  await expect(riderB.getByRole("button", { name: "Masuk room", exact: true })).toBeVisible();
+  await expect.poll(() => riderA.locator(".participant-list li").count()).toBe(2);
+  await riderC.getByRole("button", { name: "Keluar room" }).click();
+  await expect(riderC.getByRole("button", { name: "Masuk room", exact: true })).toBeVisible();
   await expect.poll(() => riderA.locator(".participant-list li").count()).toBe(1);
   expect(browserErrors).toEqual([]);
 
   await contextA.close();
   await contextB.close();
+  await contextC.close();
 });
 
 test("join form and room remain usable on a narrow touch layout", async ({ page }) => {
@@ -110,7 +128,7 @@ test("join form and room remain usable on a narrow touch layout", async ({ page 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
 
-  await page.getByRole("button", { name: "Masuk room berdua" }).click();
+  await page.getByRole("button", { name: "Masuk room", exact: true }).click();
   expect(await page.getByLabel("Nama panggilan").evaluate((input) => (input as HTMLInputElement).validationMessage.length)).toBeGreaterThan(0);
   await join(page, "Mobile", `MOBILE-${Date.now()}`);
   await expect(page.getByRole("button", { name: "Voice belum dikonfigurasi" })).toBeDisabled();

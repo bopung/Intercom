@@ -1,13 +1,13 @@
-# Intercom Berdua
+# Intercom
 
-MVP web app untuk voice room dan lagu sinkron bagi dua pengendara. Koneksi memakai internet, sehingga jarak tidak dibatasi Bluetooth. Aplikasi tetap bergantung pada kualitas sinyal masing-masing HP.
+MVP web app untuk voice room dan lagu sinkron bagi beberapa pengendara. Koneksi memakai internet, sehingga jarak tidak dibatasi Bluetooth. Aplikasi tetap bergantung pada kualitas sinyal masing-masing HP. Tidak ada batas dua peserta di kode, tetapi kapasitas praktis tetap bergantung pada VPS dan koneksi.
 
 Status visual: draft without direction. Lihat `DESIGN.md` untuk alasan desain dan batasannya.
 
 ## Yang sudah berfungsi
 
 - Masuk ke room yang sama dengan nama dan kode bersama.
-- Voice dua arah melalui LiveKit, termasuk mute dan reconnect.
+- Voice room multi-peserta melalui LiveKit, termasuk mute dan reconnect.
 - Daftar peserta yang tersambung secara real time.
 - Upload satu file audio per room dan unduh ke HP masing-masing.
 - Play, pause, dan seek yang disinkronkan lewat server.
@@ -32,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-Buka `http://localhost:5173` di dua browser atau dua perangkat. Tanpa konfigurasi LiveKit, room dan musik tetap bisa dicoba, tetapi voice berstatus belum dikonfigurasi.
+Buka `http://localhost:5173` di beberapa browser atau perangkat. Tanpa konfigurasi LiveKit, room dan musik tetap bisa dicoba, tetapi voice berstatus belum dikonfigurasi.
 
 Mode produksi lokal:
 
@@ -72,7 +72,7 @@ Key tersebut hanya untuk pengembangan lokal. Jangan dipakai di server publik.
 ### Prasyarat
 
 - Docker Engine dan Docker Compose v2.
-- Dua DNS A record yang mengarah ke IP publik VPS, misalnya `ride.example.com` dan `rtc.example.com`.
+- Dua DNS A record yang mengarah ke IP publik VPS, yaitu `intercom.gravbox.art` dan `rtc.intercom.gravbox.art`.
 - Firewall VPS dan cloud firewall membuka port berikut:
   - `80/TCP` untuk validasi dan redirect HTTPS.
   - `443/TCP` untuk aplikasi dan signaling WSS.
@@ -171,4 +171,4 @@ Di terminal lain:
 LIVEKIT_E2E=1 npx playwright test e2e/voice.spec.ts
 ```
 
-Test tersebut memakai mikrofon palsu Chromium dan memeriksa audio track remote benar-benar diterima oleh browser kedua. Bukan pengganti test helmet dan HP fisik.
+Test tersebut memakai mikrofon palsu Chromium dan memeriksa audio track remote benar-benar diterima oleh browser lain. Test aplikasi utama juga mencakup tiga peserta dalam satu room. Keduanya bukan pengganti test helmet dan HP fisik.

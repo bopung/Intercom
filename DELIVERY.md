@@ -6,7 +6,7 @@ Status: PASS for the MVP scope. Visual direction remains an explicit draft. Phys
 
 - `npm run typecheck`: passed for client, server, and browser tests.
 - `npm test`: 12 tests passed, 0 failed.
-- `npm run test:e2e`: 2 application tests passed, voice-only test skipped without a LiveKit server.
+- `npm run test:e2e`: 2 application tests passed, including three participants sharing presence and synchronized playback; voice-only test skipped without a LiveKit server.
 - `LIVEKIT_E2E=1 npx playwright test e2e/voice.spec.ts`: passed against LiveKit 1.14.1, including remote audio, mute, unmute, participant removal, and reconnect.
 - `npm audit`: 0 vulnerabilities.
 - `npm run build`: passed. The lazy-loaded LiveKit chunk is 568.49 kB and triggers Vite's size warning; this is a warning, not a measured runtime performance result.
@@ -58,7 +58,7 @@ Status: PASS for the MVP scope. Visual direction remains an explicit draft. Phys
 - Focal point PASS: join headline and primary room controls dominate each screen.
 - Whitespace PASS: spacing separates the join task and the two room tasks.
 - Accent PASS: dark green marks primary actions; orange is reserved for focus and alerts.
-- Identity motif PASS: the paired-endpoint route line represents the two riders.
+- Identity motif PASS: the paired-endpoint route line connects the local rider with their riding group.
 - Design Read PASS: audience, utility, style, and dials were declared before implementation.
 
 ## Craftsmanship and Quality Locks
@@ -70,7 +70,7 @@ Status: PASS for the MVP scope. Visual direction remains an explicit draft. Phys
 - C-5 PASS: no fabricated evidence or claims are present.
 - R-05 PASS: no landing-page template, bento grid, fake terminal, or pricing structure is used.
 - R-11 PASS: small radii are limited to inputs and buttons; status indicators alone are circular.
-- R-15 PASS: actions name their actual result, such as `Masuk room berdua` and `Putar untuk berdua`.
+- R-15 PASS: actions name their actual result, such as `Masuk room` and `Putar untuk semua`.
 - R-16 PASS: no AI marketing buzzwords are present.
 - R-20 PASS: the editorial type, route motif, and two-task composition give the draft a specific identity.
 - R-21 PASS: light theme is a deliberate outdoor-readability choice, not a missing toggle.

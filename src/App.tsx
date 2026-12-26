@@ -409,7 +409,7 @@ export default function App() {
   }
 
   async function removeTrack() {
-    if (!session || !window.confirm("Hapus lagu ini dari room untuk kalian berdua?")) return;
+    if (!session || !window.confirm("Hapus lagu ini dari room untuk semua peserta?")) return;
     setMusicError("");
     try {
       const result = await apiRequest<{ state: RoomState }>("/api/tracks", {
@@ -436,7 +436,7 @@ export default function App() {
     <div className="app-shell">
       <header className="site-header">
         <div>
-          <p className="brand">Intercom Berdua</p>
+          <p className="brand">Intercom</p>
           <p className="draft-label">Draft without direction</p>
         </div>
         {session && (
@@ -465,7 +465,7 @@ export default function App() {
               <div className="route-note">
                 <span>HP kamu</span>
                 <span className="route-line" aria-hidden="true" />
-                <span>HP pasangan</span>
+                <span>Teman-teman</span>
               </div>
             </div>
 
@@ -490,7 +490,7 @@ export default function App() {
                   name="roomCode"
                   value={roomCode}
                   onChange={(event) => setRoomCode(event.target.value.toUpperCase())}
-                  placeholder="Contoh: RIDE-BERDUA"
+                  placeholder="Contoh: RIDE-RAME7"
                   pattern="[A-Za-z0-9\-]{6,32}"
                   title="6 sampai 32 huruf, angka, atau tanda hubung"
                   autoCapitalize="characters"
@@ -503,7 +503,7 @@ export default function App() {
               </div>
               {joinError && <p className="error-message" role="alert">{joinError}</p>}
               <button className="primary-button" type="submit" disabled={joining}>
-                {joining ? "Sedang masuk room" : "Masuk room berdua"}
+                {joining ? "Sedang masuk room" : "Masuk room"}
               </button>
               <p className="safety-copy">Atur room dan playlist sebelum berangkat. Jangan operasikan HP saat motor bergerak.</p>
             </form>
@@ -603,7 +603,7 @@ export default function App() {
                 {!roomState.track ? (
                   <div className="empty-track">
                     <h3>Belum ada lagu.</h3>
-                    <p>Pilih file audio dari HP. File akan tersedia untuk kalian berdua di room ini.</p>
+                    <p>Pilih file audio dari HP. File akan tersedia untuk semua peserta di room ini.</p>
                   </div>
                 ) : (
                   <div className="track-content">
@@ -618,7 +618,7 @@ export default function App() {
                         disabled={musicLoading || socketStatus !== "online"}
                         onClick={togglePlayback}
                       >
-                        {roomState.playback.status === "playing" ? "Jeda untuk berdua" : needsTap ? "Putar di HP ini" : "Putar untuk berdua"}
+                        {roomState.playback.status === "playing" ? "Jeda untuk semua" : needsTap ? "Putar di HP ini" : "Putar untuk semua"}
                       </button>
                       <div className="seek-row">
                         <span>{formatTime(position)}</span>
@@ -679,7 +679,7 @@ export default function App() {
       </main>
 
       <footer>
-        <p>Intercom Berdua. Voice melalui LiveKit, playback melalui server pribadi.</p>
+        <p>Intercom. Voice melalui LiveKit, playback melalui server pribadi.</p>
         <p>Jangan gunakan kontrol aplikasi saat kendaraan bergerak.</p>
       </footer>
     </div>

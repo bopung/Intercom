@@ -5,7 +5,7 @@ import { normalizeName, normalizeRoomCode } from "../server/validation.ts";
 
 describe("room validation", () => {
   it("normalizes room codes without retaining lowercase variants", () => {
-    assert.equal(normalizeRoomCode(" ride-berdua "), "RIDE-BERDUA");
+    assert.equal(normalizeRoomCode(" ride-rame "), "RIDE-RAME");
     assert.equal(normalizeRoomCode("abc"), null);
     assert.equal(normalizeRoomCode("RIDE KITA"), null);
     assert.equal(normalizeRoomCode(123456), null);
@@ -19,9 +19,9 @@ describe("room validation", () => {
   });
 
   it("derives a stable room identifier from the shared code", () => {
-    assert.equal(roomIdForCode("RIDE-BERDUA"), roomIdForCode("RIDE-BERDUA"));
-    assert.notEqual(roomIdForCode("RIDE-BERDUA"), roomIdForCode("RIDE-LAIN"));
-    assert.equal(roomIdForCode("RIDE-BERDUA").includes("RIDE"), false);
+    assert.equal(roomIdForCode("RIDE-RAME"), roomIdForCode("RIDE-RAME"));
+    assert.notEqual(roomIdForCode("RIDE-RAME"), roomIdForCode("RIDE-LAIN"));
+    assert.equal(roomIdForCode("RIDE-RAME").includes("RIDE"), false);
   });
 });
 

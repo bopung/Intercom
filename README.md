@@ -4,6 +4,8 @@ MVP web app untuk voice room dan lagu sinkron bagi beberapa pengendara. Koneksi 
 
 Status visual: draft without direction. Lihat `DESIGN.md` untuk alasan desain dan batasannya.
 
+Target domain, Coolify, APK Android, dan integrasi Bitchord didokumentasikan di `docs/TARGET-ARCHITECTURE.md`.
+
 ## Yang sudah berfungsi
 
 - Masuk ke room yang sama dengan nama dan kode bersama.

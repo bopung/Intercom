@@ -17,6 +17,10 @@ export type RoomState = {
   track: Track | null;
   playback: PlaybackState;
   participants: Participant[];
+  links: {
+    bitchord: string | null;
+    maps: string | null;
+  };
 };
 
 export type LiveKitConfig = {

@@ -13,9 +13,9 @@ Design read: a multi-rider utility for mobile users in a clean, tactile iOS visu
 - Glass: only the sticky header uses translucency so persistent connection state remains legible over scrolling content.
 - Shadow: selective elevation for the join form and primary voice task; secondary areas remain grounded with borders.
 - Motion: short hover/pressed transitions provide tactile feedback. No perpetual motion, parallax, or decorative entrance animation.
-- Route motif: the paired-endpoint line connects the local rider with their group and preserves the product's original identity.
+- Brand mark: two endpoints and two directional paths represent connected riders. The same custom SVG is used on web, favicon, web icons, and Android launcher/splash assets.
 - Avatars: initials remain honest placeholders until the owner supplies profile imagery.
-- Icons: any control glyph is tied directly to microphone or playback meaning and hidden from assistive technology because the visible text carries the accessible name.
+- Icons: the small custom SVG set uses direct microphone, music, map, link, edit, and location meanings. No external icon library or decorative emoji is used.
 - Status: dots and labels reflect real connection state and are paired with text, not color alone.
 
 ## Human and riding constraints

@@ -14,6 +14,8 @@ Target domain, Coolify, APK Android, dan integrasi Bitchord didokumentasikan di 
 - Upload satu file audio per room dan unduh ke HP masing-masing.
 - Play, pause, dan seek yang disinkronkan lewat server.
 - Volume lokal untuk setiap HP.
+- Party link Bitchord yang dapat disimpan dan dibuka semua peserta.
+- Link Google Maps bersama, termasuk snapshot lokasi saat ini lewat geolocation.
 - Reconnect WebSocket otomatis dan penanganan autoplay browser.
 - Layout keyboard-accessible dan mobile dengan target sentuh minimal 44px.
 
@@ -182,7 +184,7 @@ Install ke device/emulator yang sudah terhubung:
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Manifest meminta `RECORD_AUDIO` dan `MODIFY_AUDIO_SETTINGS`. Capacitor menangani runtime permission WebView hanya untuk trusted origin. Icon masih default Capacitor dan merupakan placeholder, bukan logo final.
+Manifest meminta `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS`, dan izin lokasi untuk Google Maps. Capacitor menangani runtime permission WebView hanya untuk trusted origin. Logo custom Intercom dipakai pada web, favicon, launcher, dan splash Android.
 
 Belum ada native foreground service untuk microphone. Screen lock, app switch, Bluetooth routing, dan penggunaan bersama Bitchord tetap wajib dites pada HP fisik.
 

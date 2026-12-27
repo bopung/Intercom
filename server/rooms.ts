@@ -70,6 +70,7 @@ export class RoomStore {
   private rooms = new Map<string, {
     playback: Playback;
     track: StoredTrack | null;
+    links: { bitchord: string | null; maps: string | null };
     clients: Map<string, WebSocket>;
     members: Map<string, string>;
   }>();
@@ -82,6 +83,7 @@ export class RoomStore {
       room = {
         playback: { status: "paused", positionSeconds: 0, updatedAt: Date.now(), revision: 0 },
         track: null,
+        links: { bitchord: null, maps: null },
         clients: new Map(),
         members: new Map(),
       };
@@ -164,6 +166,11 @@ export class RoomStore {
     return previous;
   }
 
+  setLink(roomId: string, kind: "bitchord" | "maps", url: string | null): void {
+    this.getOrCreate(roomId).links[kind] = url;
+    this.broadcastState(roomId);
+  }
+
   publicState(roomId: string) {
     const room = this.getOrCreate(roomId);
     return {
@@ -175,6 +182,7 @@ export class RoomStore {
         url: `/api/tracks/${room.track.id}`,
       } : null,
       playback: room.playback,
+      links: { ...room.links },
       participants: [...room.clients.keys()].map((id) => ({
         id,
         name: room.members.get(id) ?? "Pengendara",

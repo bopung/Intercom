@@ -40,11 +40,13 @@ Gunakan Bitchord sebagai client musik eksternal, bukan sebagai iframe atau widge
 4. Peserta lain membuka URL, masuk ke party lewat Bitchord, lalu memutar stream lagu di perangkat masing-masing.
 5. Host dapat mengaktifkan host-only control jika hanya host yang boleh mengatur playback.
 
-Integrasi Intercom yang disarankan pada iterasi berikutnya:
+Integrasi Intercom yang sudah diimplementasikan:
 
-- Tambahkan satu field `partyInviteUrl` pada room state.
-- Host menempel link party yang dibuat di Bitchord.
-- Semua peserta melihat tombol nyata `Buka party musik` yang menuju URL tersebut.
+- Room state memiliki `links.bitchord` dan `links.maps`.
+- Host menempel link party yang dibuat di Bitchord melalui form `Link party Bitchord`.
+- Semua peserta menerima link lewat state room dan membukanya lewat `Buka party musik`.
+- Link Maps dapat ditempel atau dibuat sebagai snapshot lokasi saat ini melalui geolocation. Ini bukan live tracking.
+- Saat dibuka dari APK, external link diteruskan melalui Capacitor Browser.
 - Jangan membuat party lewat akun palsu dari backend Intercom. Token party bersifat per-device dan host tetap perlu menjadi anggota melalui client Bitchord.
 - Pertahankan pemutar musik bawaan Intercom sebagai fallback sampai alur Bitchord terbukti pada perangkat nyata.
 

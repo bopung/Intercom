@@ -3,6 +3,9 @@ import type { Room as LiveKitRoomInstance } from "livekit-client";
 import { apiRequest, type SessionPayload } from "./lib/api";
 import type { RoomState } from "./lib/api";
 import { expectedPosition, formatTime, needsTimeCorrection } from "./lib/sync";
+import { BrandMark } from "./components/BrandMark";
+import { Icon } from "./components/Icon";
+import { RoomLinks } from "./components/RoomLinks";
 
 type VoiceStatus = "disabled" | "connecting" | "connected" | "disconnected" | "error";
 type SocketStatus = "connecting" | "online" | "offline";
@@ -442,9 +445,12 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="site-header">
-        <div>
+        <div className="brand-lockup">
+          <BrandMark />
+          <div>
           <p className="brand">Intercom</p>
           <p className="brand-subtitle">Voice room untuk grup riding</p>
+          </div>
         </div>
         {session && (
           <div className={`connection-status ${socketStatus}`} role="status">
@@ -463,16 +469,13 @@ export default function App() {
         ) : !session || !roomState ? (
           <section className="join-layout">
             <div className="join-intro">
-              <p className="section-label">Voice dan lagu, satu room</p>
-              <h1>Ngobrol dan dengarkan lagu yang sama selama perjalanan.</h1>
-              <p>
-                Masuk lewat HP masing-masing dengan kode room yang sama.
-                Jarak mengikuti jangkauan internet, bukan Bluetooth.
-              </p>
-              <div className="route-note">
-                <span>HP kamu</span>
-                <span className="route-line" aria-hidden="true" />
-                <span>Teman-teman</span>
+              <p className="section-label">Satu room untuk grup</p>
+              <h1>Voice, musik, dan lokasi.</h1>
+              <p>Masuk dengan kode yang sama. Semua lewat internet.</p>
+              <div className="feature-strip" aria-label="Fitur utama">
+                <span><Icon name="users" size={18} /> Voice</span>
+                <span><Icon name="music" size={18} /> Musik</span>
+                <span><Icon name="map" size={18} /> Lokasi</span>
               </div>
             </div>
 
@@ -506,13 +509,14 @@ export default function App() {
                   maxLength={32}
                   required
                 />
-                <p className="field-help">Pakai kode yang sama dan jangan bagikan ke orang lain.</p>
+                <p className="field-help">Sama untuk semua. Jangan share ke publik.</p>
               </div>
               {joinError && <p className="error-message" role="alert">{joinError}</p>}
               <button className="primary-button" type="submit" disabled={joining}>
+                <Icon name="users" size={20} />
                 {joining ? "Sedang masuk room" : "Masuk room"}
               </button>
-              <p className="safety-copy">Atur room dan playlist sebelum berangkat. Jangan operasikan HP saat motor bergerak.</p>
+              <p className="safety-copy">Atur sebelum berangkat. Jangan sentuh saat motor bergerak.</p>
             </form>
           </section>
         ) : (
@@ -520,10 +524,12 @@ export default function App() {
             <div className="room-heading">
               <div>
                 <p className="section-label">Halo, {session.name}</p>
-                <h1>Room perjalanan kalian.</h1>
+                <h1>Room aktif.</h1>
               </div>
               <button className="text-button" type="button" onClick={leaveRoom}>Keluar room</button>
             </div>
+
+            <RoomLinks links={roomState.links} token={session.token} onState={setRoomState} />
 
             <div className="room-grid">
               <section className="voice-panel" aria-labelledby="voice-title">
@@ -575,7 +581,7 @@ export default function App() {
                   </svg>
                   {voiceButtonLabel}
                 </button>
-                <p className="panel-footnote">Suara angin dapat memengaruhi mikrofon. Uji helmet dan volume sebelum riding.</p>
+                <p className="panel-footnote">Uji mic dan helmet sebelum berangkat.</p>
               </section>
 
               <section className="music-panel" aria-labelledby="music-title">
@@ -615,7 +621,7 @@ export default function App() {
                 {!roomState.track ? (
                   <div className="empty-track">
                     <h3>Belum ada lagu.</h3>
-                    <p>Pilih file audio dari HP. File akan tersedia untuk semua peserta di room ini.</p>
+                    <p>Pilih audio dari HP untuk semua peserta.</p>
                   </div>
                 ) : (
                   <div className="track-content">
@@ -664,7 +670,7 @@ export default function App() {
                       disabled={uploading || socketStatus !== "online"}
                       onChange={uploadTrack}
                     />
-                    <p className="field-help">{uploading ? "Sedang mengunggah lagu." : "Satu lagu per room, maksimal 30 MB secara default."}</p>
+                    <p className="field-help">{uploading ? "Sedang mengunggah lagu." : "Maksimal 30 MB per lagu."}</p>
                   </div>
                   <div className="field volume-field">
                     <label htmlFor="local-volume">Volume di HP ini</label>
@@ -681,7 +687,7 @@ export default function App() {
                     />
                   </div>
                 </div>
-                <p className="panel-footnote">Posisi lagu mengikuti room. Volume diatur terpisah di masing-masing HP.</p>
+                <p className="panel-footnote">Posisi sama. Volume diatur per HP.</p>
               </section>
             </div>
 
@@ -693,7 +699,6 @@ export default function App() {
       </main>
 
       <footer>
-        <p>Intercom. Voice melalui LiveKit, playback melalui server pribadi.</p>
         <p>Jangan gunakan kontrol aplikasi saat kendaraan bergerak.</p>
       </footer>
     </div>

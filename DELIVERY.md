@@ -5,8 +5,8 @@ Status: PASS for the MVP scope and the test Android shell. VPS production deploy
 ## Evidence
 
 - `npm run typecheck`: passed for client, server, and browser tests.
-- `npm test`: 12 tests passed, 0 failed.
-- `npm run test:e2e`: 2 application tests passed, including three participants sharing presence and synchronized playback; voice-only test skipped without a LiveKit server.
+- `npm test`: 15 tests passed, 0 failed.
+- `npm run test:e2e`: 2 application tests passed, including three participants sharing presence, synchronized playback, Bitchord invite links, Google Maps links, and a geolocation update; voice-only test skipped without a LiveKit server.
 - `LIVEKIT_E2E=1 npx playwright test e2e/voice.spec.ts`: passed against LiveKit 1.14.1, including remote audio, mute, unmute, participant removal, and reconnect.
 - `npm audit`: 0 vulnerabilities.
 - `npm run build`: passed. The lazy-loaded LiveKit chunk is 568.49 kB and triggers Vite's size warning; this is a warning, not a measured runtime performance result.

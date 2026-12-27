@@ -27,7 +27,7 @@ async function join(page: Page, name: string, code: string) {
   await page.getByLabel("Nama panggilan").fill(name);
   await page.getByLabel("Kode room bersama").fill(code);
   await page.getByRole("button", { name: "Masuk room", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Room perjalanan kalian." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Room aktif." })).toBeVisible();
   await expect(page.getByText("Room online", { exact: true })).toBeVisible();
 }
 
@@ -70,6 +70,36 @@ test("three riders share presence, upload, playback, seek, and removal", async (
   await expect(riderB.getByText("Rider C", { exact: true })).toBeVisible();
   await expect(riderC.getByText("Rider A", { exact: true })).toBeVisible();
   await expect(riderC.getByText("Rider B", { exact: true })).toBeVisible();
+
+  await riderA.getByRole("button", { name: /Bitchord.*Tempel party link/ }).click();
+  await riderA.getByLabel("Link party Bitchord").fill("https://party.intercom.gravbox.art/invite/ABC123");
+  await riderA.getByRole("button", { name: "Simpan", exact: true }).click();
+  for (const page of [riderA, riderB, riderC]) {
+    const link = page.getByRole("link", { name: /Bitchord.*Buka party musik/ });
+    await expect(link).toHaveAttribute("href", "https://party.intercom.gravbox.art/invite/ABC123");
+  }
+  const bitchordPopupPromise = contextA.waitForEvent("page");
+  await riderA.getByRole("link", { name: /Bitchord.*Buka party musik/ }).click();
+  const bitchordPopup = await bitchordPopupPromise;
+  await expect.poll(() => bitchordPopup.url()).toContain("party.intercom.gravbox.art/invite/ABC123");
+  await bitchordPopup.close();
+
+  await riderA.getByRole("button", { name: "Tempel link Google Maps" }).click();
+  await riderA.getByRole("textbox", { name: "Link Google Maps" }).fill("https://www.google.com/maps?q=-6.2,106.8");
+  await riderA.getByRole("button", { name: "Simpan", exact: true }).click();
+  for (const page of [riderA, riderB, riderC]) {
+    await expect(page.getByRole("link", { name: /Google Maps.*Buka lokasi bersama/ })).toHaveAttribute("href", "https://www.google.com/maps?q=-6.2,106.8");
+  }
+  await contextB.setGeolocation({ latitude: -6.200001, longitude: 106.800002 });
+  await contextB.grantPermissions(["geolocation"]);
+  await riderB.getByRole("button", { name: "Perbarui lokasi bersama" }).click();
+  await expect(riderA.getByRole("link", { name: /Google Maps.*Buka lokasi bersama/ })).toHaveAttribute("href", "https://www.google.com/maps?q=-6.200001,106.800002");
+  await expect(riderC.getByRole("link", { name: /Google Maps.*Buka lokasi bersama/ })).toHaveAttribute("href", "https://www.google.com/maps?q=-6.200001,106.800002");
+
+  await riderA.getByRole("button", { name: "Ganti link Bitchord" }).click();
+  await expect(riderA.getByLabel("Link party Bitchord")).toBeVisible();
+  await riderA.keyboard.press("Escape");
+  await expect(riderA.getByLabel("Link party Bitchord")).toHaveCount(0);
 
   await riderA.getByLabel("Pilih lagu", { exact: true }).setInputFiles({
     name: "ride.wav",
@@ -122,7 +152,7 @@ test("three riders share presence, upload, playback, seek, and removal", async (
 test("join form and room remain usable on a narrow touch layout", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Ngobrol dan dengarkan lagu yang sama selama perjalanan." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Voice, musik, dan lokasi." })).toBeVisible();
   for (const width of [320, 640, 900, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

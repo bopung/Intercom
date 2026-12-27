@@ -11,7 +11,7 @@ import { AccessToken } from "livekit-server-sdk";
 import multer from "multer";
 import { WebSocketServer, type WebSocket } from "ws";
 import { roomIdForCode, RoomStore, type Session } from "./rooms.js";
-import { normalizeName, normalizeRoomCode } from "./validation.js";
+import { normalizeName, normalizeRoomCode, normalizeSharedLink } from "./validation.js";
 
 const port = Number.parseInt(process.env.PORT ?? "3000", 10);
 const dataDir = path.resolve(process.env.DATA_DIR ?? "./data");
@@ -220,6 +220,25 @@ app.delete("/api/tracks", authenticate, async (req, res, next) => {
   } catch (error) {
     next(error);
   }
+});
+
+app.put("/api/links", authenticate, (req, res) => {
+  const kind = req.body?.kind;
+  if (kind !== "bitchord" && kind !== "maps") {
+    res.status(400).json({ error: "Jenis link tidak dikenal." });
+    return;
+  }
+  const url = req.body?.url === null ? null : normalizeSharedLink(kind, req.body?.url);
+  if (req.body?.url !== null && !url) {
+    res.status(400).json({
+      error: kind === "bitchord"
+        ? "Gunakan link invite Bitchord HTTPS yang valid."
+        : "Gunakan link Google Maps HTTPS yang valid.",
+    });
+    return;
+  }
+  store.setLink(req.session!.roomId, kind, url);
+  res.json({ state: store.publicState(req.session!.roomId) });
 });
 
 app.use(express.static(clientDist, { index: false, maxAge: "1h" }));

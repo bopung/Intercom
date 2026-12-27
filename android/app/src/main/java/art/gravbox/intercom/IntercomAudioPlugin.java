@@ -27,6 +27,11 @@ public class IntercomAudioPlugin extends Plugin {
 
     @PluginMethod
     public void startCall(PluginCall call) {
+        if (callActive && serviceActive) {
+            call.resolve(state());
+            return;
+        }
+        boolean wasActive = callActive;
         try {
             if (!callActive) {
                 previousAudioMode = audioManager.getMode();
@@ -50,9 +55,11 @@ public class IntercomAudioPlugin extends Plugin {
         } catch (RuntimeException error) {
             getContext().stopService(new Intent(getContext(), IntercomCallService.class));
             serviceActive = false;
-            callActive = false;
-            audioManager.setSpeakerphoneOn(previousSpeaker);
-            audioManager.setMode(previousAudioMode);
+            if (!wasActive) {
+                callActive = false;
+                audioManager.setSpeakerphoneOn(previousSpeaker);
+                audioManager.setMode(previousAudioMode);
+            }
             call.reject("Background call tidak dapat dimulai. Buka Intercom di layar lalu coba lagi.", error);
         }
     }

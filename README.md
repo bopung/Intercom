@@ -186,7 +186,7 @@ Bitchord membagikan metadata dan kontrol playback, bukan stream audio. Setiap ri
 
 ## Android APK
 
-Shell Android memakai Capacitor 9 dengan package ID `art.gravbox.intercom`. **Download APK test:** https://github.com/bopung/Intercom/releases/download/v0.1.2/intercom-v0.1.2-debug.apk
+Shell Android memakai Capacitor 9 dengan package ID `art.gravbox.intercom`. **Download APK test:** https://github.com/bopung/Intercom/releases/download/v0.1.3/intercom-v0.1.3-debug.apk
 
 Build debug ini memuat `https://intercom.gravbox.art` melalui `server.url` Capacitor. Opsi tersebut didokumentasikan Capacitor untuk live reload, bukan packaging production final, jadi APK ini harus diperlakukan sebagai build test.
 

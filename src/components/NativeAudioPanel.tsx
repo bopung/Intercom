@@ -28,7 +28,14 @@ export function NativeAudioPanel({ active, microphoneOn }: { active: boolean; mi
         const next = await getNativeAudioState();
         if (!cancelled) setState(next);
       } catch {
-        if (!cancelled) setError("Audio native tidak dapat disiapkan. Buka aplikasi saat layar aktif lalu coba lagi.");
+        if (!cancelled) {
+          setError("Audio native tidak dapat disiapkan. Buka aplikasi saat layar aktif lalu coba lagi.");
+          try {
+            setState(await getNativeAudioState());
+          } catch {
+            setState(null);
+          }
+        }
       } finally {
         if (!cancelled) setBusy(false);
       }

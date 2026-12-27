@@ -1,6 +1,6 @@
 # Delivery Gate
 
-Status: PASS for the Intercom 0.1.2 web UI, Bitchord controller, automated tests, and Android release-candidate build. Physical phone, helmet, Bluetooth, screen-lock, and real riding audio behavior remain unverified and are not claimed as passing.
+Status: PASS for the Intercom 0.1.3 web UI, Bitchord controller, automated tests, and Android release-candidate build. Physical phone, helmet, Bluetooth, screen-lock, and real riding audio behavior remain unverified and are not claimed as passing.
 
 ## Evidence
 
@@ -12,7 +12,7 @@ Status: PASS for the Intercom 0.1.2 web UI, Bitchord controller, automated tests
 - Bitchord preflight from `https://intercom.gravbox.art`: HTTP 204 with the exact allowed origin, methods, and headers.
 - `npm audit --omit=dev`: 0 vulnerabilities.
 - `npm run build`: passed. The lazy-loaded LiveKit chunk is 568.49 kB and triggers Vite's size warning; no runtime performance score is claimed.
-- Android `./gradlew assembleDebug`: passed. APK metadata is version `0.1.2`, `versionCode 3`, package `art.gravbox.intercom`.
+- Android `./gradlew assembleDebug`: passed. APK metadata is version `0.1.3`, `versionCode 4`, package `art.gravbox.intercom`.
 - Android emulator install: passed with the expected microphone and foreground-service permissions.
 - Visual review: 390px mobile and 1440px desktop Bitchord controller screenshots inspected, with no clipping or horizontal overflow.
 - Contrast: nine current text/background combinations measured; the lowest ratio is 4.78:1, above the 4.5:1 normal-text requirement.

@@ -281,6 +281,11 @@ export function BitchordController({ inviteUrl, displayName, token, onState }: P
     if (seekTimerRef.current) clearTimeout(seekTimerRef.current);
   }, []);
 
+  async function abandonParty(next: BitchordMembership) {
+    if (membershipRef.current === next) membershipRef.current = null;
+    await leaveBitchordParty(next).catch(() => undefined);
+  }
+
   async function activateParty(create: boolean) {
     if (!create && !parsed) return;
     const generation = ++requestGenerationRef.current;
@@ -288,11 +293,12 @@ export function BitchordController({ inviteUrl, displayName, token, onState }: P
     setError("");
     setStatus("joining");
     try {
+      const stored = !create && parsed ? loadBitchordMembership(parsed.server, parsed.code) : null;
       const next = create
         ? await createBitchordParty(defaultServer, identity)
-        : await joinBitchordParty(parsed!.server, parsed!.code, identity);
+        : await joinBitchordParty(parsed!.server, parsed!.code, identity, stored?.token);
       if (generation !== requestGenerationRef.current) {
-        await leaveBitchordParty(next).catch(() => undefined);
+        await abandonParty(next);
         return;
       }
 
@@ -306,13 +312,12 @@ export function BitchordController({ inviteUrl, displayName, token, onState }: P
           }, token);
           publishedState = result.state;
         } catch (reason) {
-          if (membershipRef.current === next) membershipRef.current = null;
-          await leaveBitchordParty(next).catch(() => undefined);
+          await abandonParty(next);
           throw reason;
         }
       }
       if (generation !== requestGenerationRef.current) {
-        await leaveBitchordParty(next).catch(() => undefined);
+        await abandonParty(next);
         return;
       }
 
@@ -323,6 +328,9 @@ export function BitchordController({ inviteUrl, displayName, token, onState }: P
       if (publishedState) onState(publishedState);
     } catch (reason) {
       if (generation !== requestGenerationRef.current) return;
+      if (!create && parsed && isTerminalMembershipError(reason)) {
+        clearBitchordMembership(parsed.server, parsed.code);
+      }
       setStatus("idle");
       setError(reason instanceof Error ? reason.message : "Party Bitchord gagal disiapkan.");
     } finally {

@@ -50,6 +50,21 @@ Status: production selesai dan tervalidasi.
 - Rolling update selesai dan container baru berstatus healthy.
 - Test memakai identitas test sementara dan sudah dibersihkan. Penggunaan lewat APK Bitchord dengan sign-in YouTube Music/Google tetap perlu dicoba di HP nyata.
 
+## Android test APK
+
+- Download: https://github.com/bopung/Intercom/releases/download/v0.1.0/intercom-v0.1.0-debug.apk
+- Package: `art.gravbox.intercom`, versionName `0.1.0`, versionCode `1`.
+- SHA-256: `01b49a68899fbaa58457f7afd8068ff958e51e6c0009a0ca89b59bd56ee6b99b`.
+- Build source commit: `cb2f2cb` dan tag `v0.1.0`.
+- Install dan reinstall via ADB pada emulator Android 35 berhasil.
+- Remote production app berhasil dimuat setelah DNS emulator diperbaiki secara lokal.
+- Runtime permission microphone Android muncul dan dapat diberikan.
+- Android Test dan Desktop Test berada dalam production room yang sama.
+- Remote audio dari microphone Android diterima oleh desktop melalui LiveKit production.
+- URL download publik diunduh ulang dan hash-nya cocok dengan APK yang diuji.
+- Icon masih placeholder Capacitor. APK adalah pre-release debug/test, bukan signed production build.
+- Foreground service microphone untuk background/screen lock belum diimplementasikan.
+
 ## Auto-deploy
 
 Secret webhook GitHub sudah dibuat di Coolify, tetapi penambahan webhook ke repository GitHub tertahan konfirmasi keamanan akun GitHub. Sampai webhook terpasang dan delivery pertamanya sukses, gunakan tombol Deploy di Coolify untuk commit baru.

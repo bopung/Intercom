@@ -431,13 +431,20 @@ export default function App() {
       : voiceStatus === "error" || voiceStatus === "disconnected"
         ? "Sambungkan voice lagi"
         : microphoneOn ? "Matikan mikrofon" : "Aktifkan mikrofon";
+  const voiceStateLabel = {
+    disabled: "Belum aktif",
+    connecting: "Menghubungkan",
+    connected: "Tersambung",
+    disconnected: "Terputus",
+    error: "Perlu reconnect",
+  }[voiceStatus];
 
   return (
     <div className="app-shell">
       <header className="site-header">
         <div>
           <p className="brand">Intercom</p>
-          <p className="draft-label">Draft without direction</p>
+          <p className="brand-subtitle">Voice room untuk grup riding</p>
         </div>
         {session && (
           <div className={`connection-status ${socketStatus}`} role="status">
@@ -525,7 +532,7 @@ export default function App() {
                     <p className="section-label">Obrolan</p>
                     <h2 id="voice-title">Voice room</h2>
                   </div>
-                  <span className={`voice-state ${voiceStatus}`}>{voiceStatus === "connected" ? "Tersambung" : "Belum siap"}</span>
+                  <span className={`voice-state ${voiceStatus}`}>{voiceStateLabel}</span>
                 </div>
 
                 <div className="participant-list" aria-live="polite">
@@ -553,6 +560,7 @@ export default function App() {
                   className="primary-button voice-button"
                   type="button"
                   disabled={voiceStatus === "disabled" || voiceStatus === "connecting"}
+                  aria-pressed={voiceStatus === "connected" ? microphoneOn : undefined}
                   onClick={() => {
                     if (voiceStatus === "error" || voiceStatus === "disconnected") {
                       void refreshVoice();
@@ -561,6 +569,10 @@ export default function App() {
                     }
                   }}
                 >
+                  <svg className="control-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="2" width="6" height="12" rx="3" />
+                    <path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8" />
+                  </svg>
                   {voiceButtonLabel}
                 </button>
                 <p className="panel-footnote">Suara angin dapat memengaruhi mikrofon. Uji helmet dan volume sebelum riding.</p>
@@ -616,8 +628,10 @@ export default function App() {
                         className="play-button"
                         type="button"
                         disabled={musicLoading || socketStatus !== "online"}
+                        aria-pressed={roomState.playback.status === "playing"}
                         onClick={togglePlayback}
                       >
+                        <span className="playback-glyph" aria-hidden="true">{roomState.playback.status === "playing" ? "Ⅱ" : "▶"}</span>
                         {roomState.playback.status === "playing" ? "Jeda untuk semua" : needsTap ? "Putar di HP ini" : "Putar untuk semua"}
                       </button>
                       <div className="seek-row">

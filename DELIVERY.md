@@ -1,6 +1,6 @@
 # Delivery Gate
 
-Status: PASS for the MVP scope. Visual direction remains an explicit draft. Physical helmets, physical phones, iOS, and a real VPS deployment have not been tested.
+Status: PASS for the MVP scope and the test Android shell. VPS production deployment and Android emulator voice were verified. Physical helmets, physical phones, native iOS, and production background microphone behavior have not been tested.
 
 ## Evidence
 
@@ -10,7 +10,7 @@ Status: PASS for the MVP scope. Visual direction remains an explicit draft. Phys
 - `LIVEKIT_E2E=1 npx playwright test e2e/voice.spec.ts`: passed against LiveKit 1.14.1, including remote audio, mute, unmute, participant removal, and reconnect.
 - `npm audit`: 0 vulnerabilities.
 - `npm run build`: passed. The lazy-loaded LiveKit chunk is 568.49 kB and triggers Vite's size warning; this is a warning, not a measured runtime performance result.
-- Visual review: desktop and 320px mobile screenshots of join and room states inspected, with no clipping or overflow. Browser console error collection was empty.
+- Visual review: revamped desktop and 390px mobile screenshots of join and room states inspected after playback styles settled, with no clipping or overflow. Browser console error collection was empty.
 - Responsive checks: join and room tested at 320, 640, 900, 1024, and 1440px with no horizontal overflow.
 - LiveKit configuration validated with `livekit-server --config-body ... ports`; Docker image tag `v1.14.1` returned Docker Hub metadata. Compose YAML parsed successfully. Docker itself was unavailable, so the Compose stack was not started locally.
 
@@ -22,7 +22,7 @@ Status: PASS for the MVP scope. Visual direction remains an explicit draft. Phys
 - R-18 PASS: no testimonials or invented people are present.
 - R-23 PASS: no final visual assets were invented; initials are explicit placeholders and the product name is plain text.
 - R-24 PASS: no navigation links are shipped, so there are no dead destinations.
-- R-25 PASS: all seven text/background combinations measured at least 5.11:1, above the 4.5:1 normal-text requirement.
+- R-25 PASS: ten current text/background combinations were checked; the lowest ratio is 4.97:1, above the 4.5:1 normal-text requirement.
 - R-26 PASS: every enabled control was exercised; disabled voice controls explain the missing configuration.
 - R-27 PASS: participants and music include loading, empty, and error states; connection and voice states are visible.
 - R-28 PASS: no FAQ is shipped.
@@ -31,7 +31,7 @@ Status: PASS for the MVP scope. Visual direction remains an explicit draft. Phys
 - R-34 PASS: only one outdoor-readable light theme is shipped, so there is no broken second theme.
 - R-35 PASS: production app was built and run; all enabled controls were exercised by browser tests and console errors were checked.
 - R-36 PASS: no compliance, customer, uptime, or performance claims were added.
-- R-37 PASS: UI and `DESIGN.md` explicitly say `draft without direction`, with ENERGY 1 / RHYTHM 1 / MOTION 1.
+- R-37 PASS: owner supplied the modern Apple-like iOS direction, recorded in `DESIGN.md`, with ENERGY 2 / RHYTHM 2 / MOTION 2.
 - R-38 PASS: room names, participants, tracks, and statuses come from actual runtime data.
 - R-39 PASS: controls use native elements with accessible names, visible labels, pointer cursors, state styles, and no blocked zoom.
 - R-40 PASS: no img, video, iframe, hero asset, third-party head script, or unmeasured performance score is shipped.
@@ -72,7 +72,7 @@ Status: PASS for the MVP scope. Visual direction remains an explicit draft. Phys
 - R-11 PASS: small radii are limited to inputs and buttons; status indicators alone are circular.
 - R-15 PASS: actions name their actual result, such as `Masuk room` and `Putar untuk semua`.
 - R-16 PASS: no AI marketing buzzwords are present.
-- R-20 PASS: the editorial type, route motif, and two-task composition give the draft a specific identity.
+- R-20 PASS: the native type stack, route motif, tactile controls, and two-task composition give the current design a specific identity.
 - R-21 PASS: light theme is a deliberate outdoor-readability choice, not a missing toggle.
 - R-29 PASS: palette is limited to green and orange with neutrals.
 - R-30 PASS: layout is not a clone of a named product.
@@ -80,7 +80,7 @@ Status: PASS for the MVP scope. Visual direction remains an explicit draft. Phys
 
 ## UI and Mobile Supplements
 
-- UI PASS: palette, restrained accent, status dots, panel composition, and typography match the written draft.
+- UI PASS: palette, restrained accent, status dots, panel composition, and typography match the owner-supplied iOS direction.
 - UI PASS: no emoji, decorative stripes, stock illustration, glass, glow, or endless motion is used.
 - UI PASS: real data drives participant and track content; no filler activity or metrics exist.
 - Mobile PASS: layout reflows to one column and has intermediate-width coverage.

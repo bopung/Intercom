@@ -2,7 +2,7 @@
 
 MVP web app untuk voice room dan lagu sinkron bagi beberapa pengendara. Koneksi memakai internet, sehingga jarak tidak dibatasi Bluetooth. Aplikasi tetap bergantung pada kualitas sinyal masing-masing HP. Tidak ada batas dua peserta di kode, tetapi kapasitas praktis tetap bergantung pada VPS dan koneksi.
 
-Status visual: draft without direction. Lihat `DESIGN.md` untuk alasan desain dan batasannya.
+Arah visual: iOS-style mobility UI yang terang, tactile, dan mudah digunakan sesuai arahan owner pada 27 Desember 2026. Lihat `DESIGN.md` untuk design system dan alasannya.
 
 Target domain, Coolify, APK Android, dan integrasi Bitchord didokumentasikan di `docs/TARGET-ARCHITECTURE.md`.
 

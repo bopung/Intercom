@@ -1,6 +1,6 @@
 # Delivery Gate
 
-Status: PASS for the Intercom 0.1.6 web UI, ride conditions, automated tests, and Android release-candidate build. Production rollout and physical phone, helmet, Bluetooth, screen-lock, and real riding audio behavior remain separate checks and are not claimed as passing.
+Status: PASS for the Intercom 0.1.6 production rollout, ride conditions, automated tests, and Android debug/test build. Physical phone, helmet, Bluetooth, and real riding audio behavior remain unverified and are not claimed as passing.
 
 ## Evidence
 
@@ -14,12 +14,12 @@ Status: PASS for the Intercom 0.1.6 web UI, ride conditions, automated tests, an
 - `npm run build`: passed. The lazy-loaded LiveKit chunk is 568.49 kB and triggers Vite's size warning; no runtime performance score is claimed.
 - Android `./gradlew assembleDebug`: passed with Java 21. APK metadata is version `0.1.6`, `versionCode 7`, package `art.gravbox.intercom`.
 - Android emulator install: passed with the expected microphone and foreground-service permissions.
-- Coolify deployment of commit `2116919`: Success. Production health and update metadata returned version `0.1.3`, `versionCode 4`.
-- Production smoke test: real LiveKit remote audio, two-rider Bitchord create/share/join, current track, play, pause, next, seek, mobile 390px layout, and zero console errors passed.
-- Real update flow: installed APK `0.1.2` displayed the `0.1.3` popup, `Download update` opened the external browser, and installing `0.1.3` removed the popup.
-- APK `0.1.3` repeated native `startCall()` calls remained idempotent with `background:true` and one foreground-service start. Leaving the room set `background:false`.
-- Public APK download: HTTP 200 with SHA-256 `a3522b43a17891fb2e41160dd769680196c5d73a9814f222faae42c1e248f8a0`.
-- Ride conditions: location permission, Leaflet/OpenStreetMap, Google traffic toggle, Open-Meteo refresh, rain notifications, and responsive layouts passed browser regression tests.
+- Coolify deployment of commit `1249cb8`: Success. Production health and update metadata returned version `0.1.6`, `versionCode 7`.
+- Production smoke test: real LiveKit remote audio, two-rider Bitchord create/share/join, current track, play, pause, next, seek, real Open-Meteo data, Leaflet map, external Google traffic handoff, mobile 390px layout, and zero console errors passed.
+- Earlier real update flow: installed APK `0.1.2` displayed the `0.1.3` popup, `Download update` opened the external browser, and installing the newer APK removed the popup.
+- APK `0.1.6` native checks: adaptive launcher icon visible in blue, battery optimization prompt accepted, rain alert scheduled and retained after swipe close, and foreground microphone service remained active after swipe close. Leaving the room stopped background audio state.
+- Public APK download: HTTP 200 with SHA-256 `8343639ace7291cb3b0eb9dc895dbbc4fd1eb40ecd46ceef65463ebc5d5f2e5f`.
+- Ride conditions: location permission, Leaflet/OpenStreetMap, external Google traffic handoff, Open-Meteo refresh, rain notifications, and responsive layouts passed browser regression tests.
 - Visual review: 390px mobile and 1440px desktop Bitchord controller screenshots inspected, with no clipping or horizontal overflow.
 - Contrast: nine current text/background combinations measured; the lowest ratio is 4.78:1, above the 4.5:1 normal-text requirement.
 - Independent code review findings for reconnect, stale join, stale frames, invite publication, native failure recovery, HTTP leave, and delayed seek were fixed and covered by regression tests.

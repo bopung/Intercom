@@ -3,7 +3,10 @@ package art.gravbox.intercom;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.media.AudioManager;
+import android.net.Uri;
 import android.os.Build;
+import android.os.PowerManager;
+import android.provider.Settings;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -97,6 +100,25 @@ public class IntercomAudioPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void openBackgroundSettings(PluginCall call) {
+        try {
+            PowerManager powerManager = (PowerManager) getContext().getSystemService(PowerManager.class);
+            Intent intent;
+            if (Build.VERSION.SDK_INT >= 23 && !powerManager.isIgnoringBatteryOptimizations(getContext().getPackageName())) {
+                intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
+                intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+            } else {
+                intent = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+            }
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(intent);
+            call.resolve(state());
+        } catch (RuntimeException error) {
+            call.reject("Pengaturan background tidak dapat dibuka pada perangkat ini.", error);
+        }
+    }
+
+    @PluginMethod
     public void getState(PluginCall call) {
         speaker = audioManager.isSpeakerphoneOn();
         call.resolve(state());
@@ -106,6 +128,7 @@ public class IntercomAudioPlugin extends Plugin {
         JSObject result = new JSObject();
         result.put("speaker", audioManager.isSpeakerphoneOn());
         result.put("background", serviceActive);
+        result.put("batteryOptimizationIgnored", batteryOptimizationIgnored());
         result.put("voiceLevel", level(AudioManager.STREAM_VOICE_CALL));
         result.put("musicLevel", level(AudioManager.STREAM_MUSIC));
         return result;
@@ -115,6 +138,12 @@ public class IntercomAudioPlugin extends Plugin {
         int maximum = audioManager.getStreamMaxVolume(stream);
         if (maximum == 0) return 0;
         return (double) audioManager.getStreamVolume(stream) / maximum;
+    }
+
+    private boolean batteryOptimizationIgnored() {
+        if (Build.VERSION.SDK_INT < 23) return true;
+        PowerManager powerManager = (PowerManager) getContext().getSystemService(PowerManager.class);
+        return powerManager.isIgnoringBatteryOptimizations(getContext().getPackageName());
     }
 
     @Override

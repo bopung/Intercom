@@ -26,3 +26,11 @@ Design read: a multi-rider utility for mobile users in a clean, tactile iOS visu
 - Text reflows without clipping and long track names wrap anywhere.
 - Form controls carry visible labels and scroll margins for mobile keyboard use.
 - Safety copy remains visible: set up before departure and never operate the app while the vehicle moves.
+
+## Ride conditions
+
+- One full-width panel combines map and weather because location, traffic, and rain inform the same pre-ride decision. It does not add a generic dashboard grid.
+- Leaflet and OpenStreetMap provide the interactive map without an API key. Google Maps supplies a visual traffic layer and external route handoff. Traffic alerts are not claimed without a real traffic-data provider and destination.
+- Open-Meteo supplies current conditions and a twelve-hour precipitation forecast. Rain alerts use the actual first hour with probability at least 50 percent, never fabricated weather values.
+- Native local notifications preserve the selected rain alert on Android. Browser notifications are explicitly described as limited to an open app.
+- Map and weather remain secondary to voice and Bitchord controls. Empty, loading, error, and permission states use the existing surface and muted palette.

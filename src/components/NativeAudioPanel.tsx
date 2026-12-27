@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { App as CapacitorApp } from "@capacitor/app";
 import { Icon } from "./Icon";
 import {
   getNativeAudioState,
   nativeAudioAvailable,
+  openNativeBackgroundSettings,
   setNativeSpeaker,
   setNativeVolume,
   startNativeCall,
@@ -50,6 +52,21 @@ export function NativeAudioPanel({ active, microphoneOn }: { active: boolean; mi
     if (native) void stopNativeCall().catch(() => undefined);
   }, [native]);
 
+  useEffect(() => {
+    if (!native) return;
+    let cancelled = false;
+    const listener = CapacitorApp.addListener("appStateChange", ({ isActive }) => {
+      if (!isActive || cancelled) return;
+      void getNativeAudioState().then((next) => {
+        if (!cancelled) setState(next);
+      }).catch(() => undefined);
+    });
+    return () => {
+      cancelled = true;
+      void listener.then((handle) => handle.remove());
+    };
+  }, [native]);
+
   if (!native) return null;
 
   async function toggleSpeaker() {
@@ -60,6 +77,19 @@ export function NativeAudioPanel({ active, microphoneOn }: { active: boolean; mi
       setState(await setNativeSpeaker(!state.speaker));
     } catch {
       setError("Loudspeaker tidak dapat diubah pada perangkat ini.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function openBackground() {
+    setBusy(true);
+    setError("");
+    try {
+      await openNativeBackgroundSettings();
+      setState(await getNativeAudioState());
+    } catch {
+      setError("Pengaturan background tidak dapat dibuka pada perangkat ini.");
     } finally {
       setBusy(false);
     }
@@ -85,7 +115,17 @@ export function NativeAudioPanel({ active, microphoneOn }: { active: boolean; mi
       {active && state && !state.background && <p className="muted-copy">Aktifkan izin mikrofon agar call dapat berjalan di background.</p>}
       {error && <p className="error-message" role="alert">{error}</p>}
       {state && (
-        <div className="native-audio-controls">
+        <>
+          <button
+            className={state.batteryOptimizationIgnored ? "secondary-control active background-settings-button" : "secondary-control background-settings-button"}
+            type="button"
+            disabled={busy || state.batteryOptimizationIgnored}
+            onClick={() => void openBackground()}
+          >
+            <Icon name="check" size={18} />
+            {state.batteryOptimizationIgnored ? "Background diizinkan" : "Izinkan background"}
+          </button>
+          <div className="native-audio-controls">
           <button
             className={state.speaker ? "secondary-control active" : "secondary-control"}
             type="button"
@@ -120,7 +160,8 @@ export function NativeAudioPanel({ active, microphoneOn }: { active: boolean; mi
               onChange={(event) => void adjust("music", Number(event.target.value))}
             />
           </div>
-        </div>
+          </div>
+        </>
       )}
     </section>
   );

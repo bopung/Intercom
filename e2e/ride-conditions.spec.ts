@@ -1,0 +1,52 @@
+import { expect, test } from "@playwright/test";
+import { mockRideConditions } from "./conditionsMock";
+
+test("location, map, traffic, weather, and rain notifications work on mobile and desktop", async ({ page }) => {
+  await mockRideConditions(page);
+  await page.addInitScript(() => {
+    const target = window as unknown as { __notifications?: string[] };
+    class MockNotification {
+      static permission = "granted";
+      static async requestPermission() { return "granted"; }
+      constructor(title: string) {
+        target.__notifications = [...(target.__notifications ?? []), title];
+      }
+    }
+    (window as unknown as { Notification: typeof MockNotification }).Notification = MockNotification;
+  });
+  await page.context().setGeolocation({ latitude: -6.2, longitude: 106.8 });
+  await page.context().grantPermissions(["geolocation"]);
+  await page.goto("/");
+  await page.getByLabel("Nama panggilan").fill("Weather Rider");
+  await page.getByLabel("Kode room bersama").fill(`WEATHER-${Date.now()}`);
+  await page.getByRole("button", { name: "Masuk room", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Room aktif." })).toBeVisible();
+  await expect(page.getByText("Peta dan cuaca butuh lokasi.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Gunakan lokasi HP", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Peta lokasi bersama" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hujan", exact: true })).toBeVisible();
+  await expect(page.getByText("29°", { exact: true })).toBeVisible();
+  await expect(page.getByText(/75% peluang hujan/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Google Maps.*Buka lokasi di aplikasi Maps/ })).toHaveAttribute("href", "https://www.google.com/maps?q=-6.200000,106.800000");
+
+  await page.getByRole("button", { name: "Traffic", exact: true }).click();
+  await expect(page.getByTitle("Google Maps traffic di lokasi bersama")).toHaveAttribute("src", /layer=traffic/);
+  await page.getByRole("button", { name: "Peta", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Peta lokasi bersama" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Aktifkan notif hujan" }).click();
+  await expect(page.getByText("Notif hujan aktif selama aplikasi ini terbuka.")).toBeVisible();
+  const refreshRequest = page.waitForRequest("**/v1/forecast?*");
+  await page.getByRole("button", { name: "Perbarui cuaca" }).click();
+  await refreshRequest;
+  await expect(page.getByText("29°", { exact: true })).toBeVisible();
+
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: test.info().outputPath("ride-conditions-mobile.png"), fullPage: true });
+});

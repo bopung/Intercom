@@ -22,6 +22,9 @@ Target domain, Coolify, APK Android, dan integrasi Bitchord didokumentasikan di 
 - Loudspeaker serta mixer stream voice dan musik pada APK Android.
 - Foreground service microphone untuk mendukung call saat app berpindah ke background.
 - Popup update APK berdasarkan `public/app-update.json`.
+- Map view Leaflet/OpenStreetMap dan Google Maps traffic layer dari lokasi bersama.
+- Widget cuaca Open-Meteo, peluang hujan 12 jam, dan rain alert terjadwal melalui local notification Android.
+- Battery optimization settings dan partial wake lock selama call aktif.
 - Reconnect WebSocket otomatis dan penanganan autoplay browser.
 - Layout keyboard-accessible dan mobile dengan target sentuh minimal 44px.
 
@@ -35,7 +38,7 @@ Target domain, Coolify, APK Android, dan integrasi Bitchord didokumentasikan di 
 
 ## Jalankan lokal
 
-Butuh Node.js 20.19+ atau 22.12+.
+Butuh Node.js 20.19+ atau 22.12+ untuk web tooling. Android membutuhkan Java 21 untuk `@capacitor/local-notifications`.
 
 ```bash
 npm ci
@@ -173,6 +176,12 @@ Intercom memakai `POST /api/parties`, `POST /api/parties/{code}/join`, dan WebSo
 
 Bitchord membagikan metadata dan kontrol playback, bukan stream audio. Setiap rider tetap memerlukan client Bitchord serta akun atau sumber playback yang didukung client tersebut. Tombol `Buka audio Bitchord` membuka invite landing yang dapat meluncurkan aplikasi Android melalui `bitchord://party`.
 
+## Kondisi perjalanan
+
+Peta interaktif memakai Leaflet dan tile OpenStreetMap dengan attribution. Traffic visual memakai Google Maps embed tanpa menyimpan API key. Cuaca dan peluang hujan memakai Open-Meteo, dengan rain alert pada jam pertama yang memiliki probabilitas minimal 50 persen dalam 12 jam. APK menjadwalkan alert melalui local notification, sedangkan browser hanya saat aplikasi terbuka.
+
+**Belum ada alert macet otomatis.** Fitur tersebut memerlukan provider traffic real-time dan tujuan rute. Tombol traffic membuka visual resmi Google Maps, tetapi aplikasi tidak mengarang status kemacetan atau estimasi kedatangannya.
+
 ## Batas MVP
 
 - APK Android masih berupa debug/test build dan memuat web production melalui Capacitor `server.url`, bukan signed production package.
@@ -186,9 +195,9 @@ Bitchord membagikan metadata dan kontrol playback, bukan stream audio. Setiap ri
 
 ## Android APK
 
-Shell Android memakai Capacitor 9 dengan package ID `art.gravbox.intercom`. **Download APK test:** https://github.com/bopung/Intercom/releases/download/v0.1.3/intercom-v0.1.3-debug.apk
+Shell Android memakai Capacitor 9 dengan package ID `art.gravbox.intercom`. **Download APK test:** https://github.com/bopung/Intercom/releases/download/v0.1.4/intercom-v0.1.4-debug.apk
 
-Build debug ini memuat `https://intercom.gravbox.art` melalui `server.url` Capacitor. Opsi tersebut didokumentasikan Capacitor untuk live reload, bukan packaging production final, jadi APK ini harus diperlakukan sebagai build test.
+Build debug ini memuat `https://intercom.gravbox.art` melalui `server.url` Capacitor. Opsi tersebut didokumentasikan Capacitor untuk live reload, bukan packaging production final, jadi APK ini harus diperlakukan sebagai build test. Gunakan JDK 21 saat menjalankan build Android, misalnya dengan mengatur `JAVA_HOME` ke instalasi JDK 21 pada mesin kamu.
 
 ```bash
 npm run android:build
@@ -202,9 +211,9 @@ Install ke device/emulator yang sudah terhubung:
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Manifest meminta `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS`, izin lokasi untuk Google Maps, serta permission foreground service microphone. Plugin native `IntercomAudio` menyediakan loudspeaker, volume `STREAM_VOICE_CALL`, volume `STREAM_MUSIC`, dan foreground service dengan ongoing notification. Service dimulai saat voice tersambung dan izin mikrofon tersedia. Logo custom Intercom dipakai pada web, favicon, launcher, dan splash Android.
+Manifest meminta `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS`, izin lokasi untuk Google Maps, `POST_NOTIFICATIONS`, `WAKE_LOCK`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, serta permission foreground service microphone. Plugin native `IntercomAudio` menyediakan loudspeaker, volume `STREAM_VOICE_CALL`, volume `STREAM_MUSIC`, foreground service dengan ongoing notification, dan shortcut battery optimization. Service dimulai saat voice tersambung dan izin mikrofon tersedia. Rain alert memakai `@capacitor/local-notifications` agar jadwal tetap tersimpan setelah app ditutup. Logo custom Intercom dipakai pada web, favicon, launcher, dan splash Android.
 
-Screen lock, app switch, Bluetooth routing, kualitas loudspeaker, mixer bersama Bitchord, dan kelangsungan call tetap wajib dites pada HP fisik. Compile dan emulator tidak membuktikan routing audio helmet.
+Screen lock, app switch, Bluetooth routing, kualitas loudspeaker, mixer bersama Bitchord, dan kelangsungan call tetap wajib dites pada HP fisik. Compile dan emulator tidak membuktikan routing audio helmet. `Force Stop` tetap menghentikan call dan notifikasi pada semua perangkat.
 
 Popup update mulai tersedia pada APK `0.1.2`. APK `0.1.1` belum memiliki checker, sehingga pengguna `0.1.1` perlu mendownload `0.1.2` dari link release. Update berikutnya dapat diumumkan dengan menaikkan `versionCode` pada `public/app-update.json` setelah APK release benar-benar tersedia.
 

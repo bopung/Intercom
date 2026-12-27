@@ -9,13 +9,21 @@ import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.os.IBinder;
+import android.os.PowerManager;
 
 public class IntercomCallService extends Service {
     private static final int NOTIFICATION_ID = 42;
     private static final String CHANNEL_ID = "intercom_call";
+    private PowerManager.WakeLock wakeLock;
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        if (wakeLock == null || !wakeLock.isHeld()) {
+            PowerManager powerManager = (PowerManager) getSystemService(POWER_SERVICE);
+            wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "intercom:call");
+            wakeLock.setReferenceCounted(false);
+            wakeLock.acquire();
+        }
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationChannel channel = new NotificationChannel(
                 CHANNEL_ID,
@@ -57,6 +65,7 @@ public class IntercomCallService extends Service {
 
     @Override
     public void onDestroy() {
+        if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
         stopForeground(true);
         super.onDestroy();
     }

@@ -1,24 +1,25 @@
 # Delivery Gate
 
-Status: PASS for the Intercom 0.1.3 production rollout, Bitchord controller, automated tests, and Android debug/test build. Physical phone, helmet, Bluetooth, screen-lock, and real riding audio behavior remain unverified and are not claimed as passing.
+Status: PASS for the Intercom 0.1.4 web UI, ride conditions, automated tests, and Android release-candidate build. Production rollout and physical phone, helmet, Bluetooth, screen-lock, and real riding audio behavior remain separate checks and are not claimed as passing.
 
 ## Evidence
 
 - `npm run typecheck`: passed for client, server, and browser tests.
-- `npm test`: 21 tests passed, 0 failed.
-- `npm run test:e2e`: 6 tests passed, 1 LiveKit-only test skipped without the optional local server. Coverage includes three-rider presence, legacy audio upload/playback, Maps, two-rider Bitchord create/share/join/control, reconnect, stale-frame rejection, failed-publish rollback, and native update popup behavior.
+- `npm test`: 24 tests passed, 0 failed.
+- `npm run test:e2e`: 7 tests passed, 1 LiveKit-only test skipped without the optional local server. Coverage includes three-rider presence, legacy audio upload/playback, Maps, two-rider Bitchord create/share/join/control, reconnect, stale-frame rejection, failed-publish rollback, ride conditions, and native update popup behavior.
 - `LIVEKIT_E2E=1 npx playwright test e2e/voice.spec.ts`: passed with real two-browser WebRTC audio, microphone controls, removal, and reconnect.
 - Production Bitchord probe: create, join, CORS, Android invite scheme, WebSocket origin/auth, current track, play, pause, seek, and next passed. Test members left the party afterward.
 - Bitchord preflight from `https://intercom.gravbox.art`: HTTP 204 with the exact allowed origin, methods, and headers.
 - `npm audit --omit=dev`: 0 vulnerabilities.
 - `npm run build`: passed. The lazy-loaded LiveKit chunk is 568.49 kB and triggers Vite's size warning; no runtime performance score is claimed.
-- Android `./gradlew assembleDebug`: passed. APK metadata is version `0.1.3`, `versionCode 4`, package `art.gravbox.intercom`.
+- Android `./gradlew assembleDebug`: passed with Java 21. APK metadata is version `0.1.4`, `versionCode 5`, package `art.gravbox.intercom`.
 - Android emulator install: passed with the expected microphone and foreground-service permissions.
 - Coolify deployment of commit `2116919`: Success. Production health and update metadata returned version `0.1.3`, `versionCode 4`.
 - Production smoke test: real LiveKit remote audio, two-rider Bitchord create/share/join, current track, play, pause, next, seek, mobile 390px layout, and zero console errors passed.
 - Real update flow: installed APK `0.1.2` displayed the `0.1.3` popup, `Download update` opened the external browser, and installing `0.1.3` removed the popup.
 - APK `0.1.3` repeated native `startCall()` calls remained idempotent with `background:true` and one foreground-service start. Leaving the room set `background:false`.
 - Public APK download: HTTP 200 with SHA-256 `a3522b43a17891fb2e41160dd769680196c5d73a9814f222faae42c1e248f8a0`.
+- Ride conditions: location permission, Leaflet/OpenStreetMap, Google traffic toggle, Open-Meteo refresh, rain notifications, and responsive layouts passed browser regression tests.
 - Visual review: 390px mobile and 1440px desktop Bitchord controller screenshots inspected, with no clipping or horizontal overflow.
 - Contrast: nine current text/background combinations measured; the lowest ratio is 4.78:1, above the 4.5:1 normal-text requirement.
 - Independent code review findings for reconnect, stale join, stale frames, invite publication, native failure recovery, HTTP leave, and delayed seek were fixed and covered by regression tests.

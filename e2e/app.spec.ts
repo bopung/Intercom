@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { mockRideConditions } from "./conditionsMock";
 
 function wavFile(seconds = 3): Buffer {
   const sampleRate = 8_000;
@@ -23,6 +24,7 @@ function wavFile(seconds = 3): Buffer {
 }
 
 async function join(page: Page, name: string, code: string) {
+  await mockRideConditions(page);
   await page.goto("/");
   await page.getByLabel("Nama panggilan").fill(name);
   await page.getByLabel("Kode room bersama").fill(code);

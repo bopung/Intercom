@@ -1,4 +1,4 @@
-export type IconName = "link" | "external" | "edit" | "locate" | "music" | "map" | "upload" | "close" | "check" | "users" | "speaker" | "previous" | "next" | "play" | "pause";
+export type IconName = "link" | "external" | "edit" | "locate" | "music" | "map" | "upload" | "close" | "check" | "users" | "speaker" | "previous" | "next" | "play" | "pause" | "cloud-rain" | "refresh" | "wind" | "bell";
 
 type IconProps = {
   name: IconName;
@@ -23,6 +23,10 @@ export function Icon({ name, size = 20, className = "icon" }: IconProps) {
     next: <><path d="M18 5v14" /><path d="m6 6 9 6-9 6Z" /></>,
     play: <path d="m8 5 11 7-11 7Z" />,
     pause: <><path d="M8 5v14M16 5v14" /></>,
+    "cloud-rain": <><path d="M7 17a5 5 0 1 1 1.2-9.8A6 6 0 0 1 20 11a3 3 0 0 1-1 6H7Z" /><path d="m9 20-1 2m5-2-1 2m5-2-1 2" /></>,
+    refresh: <><path d="M20 6v5h-5" /><path d="M19 11a7 7 0 1 0 1 5" /></>,
+    wind: <><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a3 3 0 1 1-3 3" /></>,
+    bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></>,
   }[name];
 
   return (

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, lazy, Suspense, type ChangeEvent, type FormEvent } from "react";
 import type { Room as LiveKitRoomInstance } from "livekit-client";
 import { apiRequest, type SessionPayload } from "./lib/api";
 import type { RoomState } from "./lib/api";
@@ -9,6 +9,8 @@ import { RoomLinks } from "./components/RoomLinks";
 import { NativeAudioPanel } from "./components/NativeAudioPanel";
 import { UpdateChecker } from "./components/UpdateChecker";
 import { BitchordController } from "./components/BitchordController";
+
+const RideConditionsPanel = lazy(() => import("./components/RideConditionsPanel").then((module) => ({ default: module.RideConditionsPanel })));
 
 type VoiceStatus = "disabled" | "connecting" | "connected" | "disconnected" | "error";
 type SocketStatus = "connecting" | "online" | "offline";
@@ -533,6 +535,9 @@ export default function App() {
             </div>
 
             <RoomLinks links={roomState.links} token={session.token} onState={setRoomState} />
+            <Suspense fallback={<section className="ride-conditions"><p className="muted-copy">Menyiapkan peta dan cuaca.</p></section>}>
+              <RideConditionsPanel mapsUrl={roomState.links.maps} token={session.token} onState={setRoomState} />
+            </Suspense>
             <NativeAudioPanel active={voiceStatus === "connected"} microphoneOn={microphoneOn} />
 
             <div className="room-grid">

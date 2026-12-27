@@ -1086,6 +1086,239 @@ footer p {
   justify-content: flex-end;
 }
 
+.ride-conditions {
+  margin-bottom: 26px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+.ride-conditions-heading,
+.weather-heading,
+.conditions-map-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ride-conditions-heading {
+  margin-bottom: 16px;
+}
+
+.ride-conditions-heading .section-label {
+  margin-bottom: 6px;
+}
+
+.ride-conditions-heading h2 {
+  font-size: 1.35rem;
+}
+
+.conditions-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--canvas);
+  color: var(--accent);
+}
+
+.conditions-empty > div {
+  min-width: 220px;
+  flex: 1;
+  color: var(--ink);
+}
+
+.conditions-empty h3,
+.conditions-empty p {
+  margin-bottom: 0;
+}
+
+.conditions-empty p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.conditions-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.conditions-map {
+  min-width: 0;
+}
+
+.conditions-map-tools {
+  margin-bottom: 10px;
+}
+
+.map-mode {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--canvas);
+}
+
+.map-mode button {
+  min-width: 74px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.map-mode button:hover {
+  color: var(--accent-dark);
+}
+
+.map-mode button.active {
+  background: var(--surface);
+  color: var(--accent-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.map-view,
+.traffic-map {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: 14px;
+  background: #e5e5e9;
+}
+
+.map-view .leaflet-control-zoom a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}
+
+.map-view .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 10px;
+}
+
+.rider-map-marker {
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.map-attribution,
+.weather-note,
+.weather-source {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.map-attribution {
+  margin: 8px 0 0;
+}
+
+.weather-widget {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--canvas);
+}
+
+.weather-heading {
+  color: var(--accent);
+}
+
+.weather-heading h3 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.weather-heading .icon-button {
+  margin-left: auto;
+}
+
+.weather-current {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.weather-current > strong {
+  font-size: 3rem;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.weather-current h4,
+.weather-current p {
+  margin: 0;
+}
+
+.weather-current p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.weather-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.weather-details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rain-forecast {
+  margin: 16px 0;
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: #27445f;
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.weather-notification-button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.weather-note {
+  margin: 10px 0 4px;
+}
+
+.weather-source {
+  min-height: 44px;
+  align-content: center;
+  color: var(--accent-dark);
+}
+
+.background-settings-button {
+  margin-top: 14px;
+}
+
 .native-audio-panel {
   margin-bottom: 26px;
   padding: 16px;
@@ -1219,7 +1452,8 @@ footer p {
 
 @media (max-width: 940px) {
   .join-layout,
-  .room-grid {
+  .room-grid,
+  .conditions-layout {
     grid-template-columns: 1fr;
   }
 
@@ -1293,6 +1527,20 @@ footer p {
   .room-links {
     padding: 12px;
     border-radius: 18px;
+  }
+
+  .ride-conditions {
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .map-view,
+  .traffic-map {
+    height: 280px;
+  }
+
+  .conditions-empty .compact-primary {
+    width: 100%;
   }
 
   .join-form,

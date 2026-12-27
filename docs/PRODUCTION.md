@@ -52,18 +52,29 @@ Status: production selesai dan tervalidasi.
 
 ## Android test APK
 
-- Download: https://github.com/bopung/Intercom/releases/download/v0.1.0/intercom-v0.1.0-debug.apk
-- Package: `art.gravbox.intercom`, versionName `0.1.0`, versionCode `1`.
-- SHA-256: `01b49a68899fbaa58457f7afd8068ff958e51e6c0009a0ca89b59bd56ee6b99b`.
-- Build source commit: `cb2f2cb` dan tag `v0.1.0`.
-- Install dan reinstall via ADB pada emulator Android 35 berhasil.
-- Remote production app berhasil dimuat setelah DNS emulator diperbaiki secara lokal.
-- Runtime permission microphone Android muncul dan dapat diberikan.
-- Android Test dan Desktop Test berada dalam production room yang sama.
-- Remote audio dari microphone Android diterima oleh desktop melalui LiveKit production.
+Versi terbaru:
+
+- Download: https://github.com/bopung/Intercom/releases/download/v0.1.1/intercom-v0.1.1-debug.apk
+- Package: `art.gravbox.intercom`, versionName `0.1.1`, versionCode `2`.
+- SHA-256: `38f6882bae422aee1fb77c2b19376b5d2de7f15ec8bc9eb11b59c243c91eca59`.
+- Build source commit: `b8369b6` dan tag `v0.1.1`.
+- Logo custom Intercom digunakan untuk launcher dan splash Android.
+- Capacitor Browser menangani external link Bitchord/Maps dari native shell.
+- Install via ADB pada emulator Android 35 berhasil dengan versionCode 2.
 - URL download publik diunduh ulang dan hash-nya cocok dengan APK yang diuji.
-- Icon masih placeholder Capacitor. APK adalah pre-release debug/test, bukan signed production build.
+- APK adalah pre-release debug/test, bukan signed production build.
 - Foreground service microphone untuk background/screen lock belum diimplementasikan.
+
+Bukti shell Android sebelumnya tetap berlaku untuk runtime voice yang tidak berubah: permission microphone, production room bersama, dan remote audio Android ke desktop sudah tervalidasi. Build 0.1.1 menambahkan branding dan external links, dengan install/ADB verification terpisah.
+
+## Update UI dan shared links production
+
+- Deployment menggunakan commit `b8369b6`.
+- Asset production terbaru terkonfirmasi aktif dan health endpoint tetap `voiceConfigured:true`.
+- Logo production termuat dan memiliki intrinsic width yang valid.
+- Link Bitchord dan Maps yang disimpan oleh Production A muncul pada Production B.
+- Voice WebRTC production pada smoke test final kembali PASS tanpa console error.
+- Screenshot desktop dan mobile diambil dari room production yang aktual.
 
 ## Auto-deploy
 

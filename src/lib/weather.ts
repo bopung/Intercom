@@ -63,7 +63,7 @@ export async function fetchWeather({ latitude, longitude }: Coordinates): Promis
     latitude: String(latitude),
     longitude: String(longitude),
     current: "temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m",
-    hourly: "time,precipitation_probability",
+    hourly: "precipitation_probability",
     forecast_days: "2",
     timezone: "auto",
   });

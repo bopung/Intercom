@@ -5,6 +5,7 @@ import {
   mapsUrlForCoordinates,
   nextRainAlert,
   weatherCodeLabel,
+  fetchWeather,
   type WeatherData,
 } from "../src/lib/weather";
 
@@ -31,6 +32,27 @@ describe("ride weather and location", () => {
     } satisfies WeatherData;
     assert.deepEqual(nextRainAlert(weather, now), { time: "2026-12-28T02:00:00.000Z", probability: 50 });
     assert.equal(nextRainAlert({ ...weather, hourly: weather.hourly.slice(0, 1) }, now), null);
+  });
+
+  it("requests only valid Open-Meteo hourly variables", async () => {
+    const originalFetch = globalThis.fetch;
+    let requestedUrl = "";
+    try {
+      globalThis.fetch = async (input) => {
+        requestedUrl = String(input);
+        return new Response(JSON.stringify({
+          current: { temperature_2m: 28, apparent_temperature: 30, precipitation: 0, weather_code: 3, wind_speed_10m: 10 },
+          hourly: { time: ["2026-12-28T01:00"], precipitation_probability: [50] },
+          timezone: "Asia/Jakarta",
+        }), { status: 200 });
+      };
+      const weather = await fetchWeather({ latitude: -6.2, longitude: 106.8 });
+      const url = new URL(requestedUrl);
+      assert.equal(url.searchParams.get("hourly"), "precipitation_probability");
+      assert.equal(weather.hourly[0]?.precipitationProbability, 50);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
   });
 
   it("maps WMO weather codes to useful rider conditions", () => {

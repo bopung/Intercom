@@ -195,7 +195,7 @@ Peta interaktif memakai Leaflet dan tile OpenStreetMap dengan attribution. Traff
 
 ## Android APK
 
-Shell Android memakai Capacitor 9 dengan package ID `art.gravbox.intercom`. **Download APK test:** https://github.com/bopung/Intercom/releases/download/v0.1.4/intercom-v0.1.4-debug.apk
+Shell Android memakai Capacitor 9 dengan package ID `art.gravbox.intercom`. **Download APK test:** https://github.com/bopung/Intercom/releases/download/v0.1.5/intercom-v0.1.5-debug.apk
 
 Build debug ini memuat `https://intercom.gravbox.art` melalui `server.url` Capacitor. Opsi tersebut didokumentasikan Capacitor untuk live reload, bukan packaging production final, jadi APK ini harus diperlakukan sebagai build test. Gunakan JDK 21 saat menjalankan build Android, misalnya dengan mengatur `JAVA_HOME` ke instalasi JDK 21 pada mesin kamu.
 

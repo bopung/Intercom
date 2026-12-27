@@ -1,12 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const latest = {
-  version: "0.1.4",
-  versionCode: 5,
-  url: "https://github.com/bopung/Intercom/releases/download/v0.1.4/intercom-v0.1.4-debug.apk",
+  version: "0.1.5",
+  versionCode: 6,
+  url: "https://github.com/bopung/Intercom/releases/download/v0.1.5/intercom-v0.1.5-debug.apk",
 };
 
-async function mockAndroid(page: Page, build = "4") {
+async function mockAndroid(page: Page, build = "5") {
   await page.addInitScript(({ currentBuild }) => {
     const target = window as unknown as {
       CapacitorCustomPlatform: { name: string };
@@ -28,7 +28,7 @@ async function mockAndroid(page: Page, build = "4") {
             id: "art.gravbox.intercom",
             name: "Intercom",
             build: currentBuild,
-            version: "0.1.3",
+            version: "0.1.4",
           });
         }
         if (plugin === "Browser" && method === "open") {
@@ -48,7 +48,7 @@ test("native update popup traps focus, closes with Escape, and opens the release
 
   const dialog = page.getByRole("dialog", { name: "Update APK tersedia" });
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("Versi 0.1.4");
+  await expect(dialog).toContainText("Versi 0.1.5");
   const download = page.getByRole("button", { name: "Download update" });
   await expect(download).toBeFocused();
 
@@ -69,7 +69,7 @@ test("native update popup traps focus, closes with Escape, and opens the release
 });
 
 test("native update popup stays hidden when the installed version is current", async ({ page }) => {
-  await mockAndroid(page, "5");
+  await mockAndroid(page, "6");
   await page.route("**/app-update.json", (route) => route.fulfill({ json: latest }));
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Voice, musik, dan lokasi." })).toBeVisible();

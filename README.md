@@ -164,6 +164,26 @@ LiveKit memakai `LIVEKIT_PUBLIC_URL` di browser, sedangkan backend hanya membuat
 - Tidak ada akun pengguna. Kode room adalah kredensial bersama, jadi gunakan kode yang panjang dan rahasia.
 - Jangan mengoperasikan aplikasi saat motor bergerak. Atur sebelum berangkat dan jaga suara sekitar tetap terdengar.
 
+## Android APK
+
+Shell Android memakai Capacitor 9 dengan package ID `art.gravbox.intercom`. Build debug ini memuat `https://intercom.gravbox.art` melalui `server.url` Capacitor. Opsi tersebut didokumentasikan Capacitor untuk live reload, bukan packaging production final, jadi APK ini harus diperlakukan sebagai build test.
+
+```bash
+npm run android:build
+```
+
+Output: `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+Install ke device/emulator yang sudah terhubung:
+
+```bash
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Manifest meminta `RECORD_AUDIO` dan `MODIFY_AUDIO_SETTINGS`. Capacitor menangani runtime permission WebView hanya untuk trusted origin. Icon masih default Capacitor dan merupakan placeholder, bukan logo final.
+
+Belum ada native foreground service untuk microphone. Screen lock, app switch, Bluetooth routing, dan penggunaan bersama Bitchord tetap wajib dites pada HP fisik.
+
 ## Test
 
 ```bash

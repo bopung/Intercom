@@ -1,0 +1,12 @@
+{
+  "appId": "art.gravbox.intercom",
+  "appName": "Intercom",
+  "webDir": "dist/public",
+  "server": {
+    "url": "https://intercom.gravbox.art",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

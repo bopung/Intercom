@@ -7,3 +7,9 @@ playwright-report/
 test-results/
 .test-data/
 *.log
+android/.gradle/
+android/local.properties
+android/.idea/
+android/app/build/
+android/build/
+*.keystore

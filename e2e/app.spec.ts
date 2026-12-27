@@ -88,19 +88,22 @@ test("three riders share presence, upload, playback, seek, and removal", async (
   await riderA.getByRole("textbox", { name: "Link Google Maps" }).fill("https://www.google.com/maps?q=-6.2,106.8");
   await riderA.getByRole("button", { name: "Simpan", exact: true }).click();
   for (const page of [riderA, riderB, riderC]) {
-    await expect(page.getByRole("link", { name: /Google Maps.*Buka lokasi bersama/ })).toHaveAttribute("href", "https://www.google.com/maps?q=-6.2,106.8");
+    await expect(page.getByRole("link", { name: /Google Maps.*Buka lokasi di aplikasi Maps/ })).toHaveAttribute("href", "https://www.google.com/maps?q=-6.2,106.8");
   }
   await contextB.setGeolocation({ latitude: -6.200001, longitude: 106.800002 });
   await contextB.grantPermissions(["geolocation"]);
   await riderB.getByRole("button", { name: "Perbarui lokasi bersama" }).click();
-  await expect(riderA.getByRole("link", { name: /Google Maps.*Buka lokasi bersama/ })).toHaveAttribute("href", "https://www.google.com/maps?q=-6.200001,106.800002");
-  await expect(riderC.getByRole("link", { name: /Google Maps.*Buka lokasi bersama/ })).toHaveAttribute("href", "https://www.google.com/maps?q=-6.200001,106.800002");
+  await expect(riderA.getByRole("link", { name: /Google Maps.*Buka lokasi di aplikasi Maps/ })).toHaveAttribute("href", "https://www.google.com/maps?q=-6.200001,106.800002");
+  await expect(riderC.getByRole("link", { name: /Google Maps.*Buka lokasi di aplikasi Maps/ })).toHaveAttribute("href", "https://www.google.com/maps?q=-6.200001,106.800002");
 
   await riderA.getByRole("button", { name: "Ganti link Bitchord" }).click();
   await expect(riderA.getByLabel("Link party Bitchord")).toBeVisible();
   await riderA.keyboard.press("Escape");
   await expect(riderA.getByLabel("Link party Bitchord")).toHaveCount(0);
 
+  for (const page of [riderA, riderB, riderC]) {
+    await page.getByText("Audio file", { exact: true }).click();
+  }
   await riderA.getByLabel("Pilih lagu", { exact: true }).setInputFiles({
     name: "ride.wav",
     mimeType: "audio/wav",

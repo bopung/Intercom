@@ -6,6 +6,9 @@ import { expectedPosition, formatTime, needsTimeCorrection } from "./lib/sync";
 import { BrandMark } from "./components/BrandMark";
 import { Icon } from "./components/Icon";
 import { RoomLinks } from "./components/RoomLinks";
+import { NativeAudioPanel } from "./components/NativeAudioPanel";
+import { UpdateChecker } from "./components/UpdateChecker";
+import { BitchordController } from "./components/BitchordController";
 
 type VoiceStatus = "disabled" | "connecting" | "connected" | "disconnected" | "error";
 type SocketStatus = "connecting" | "online" | "offline";
@@ -530,6 +533,7 @@ export default function App() {
             </div>
 
             <RoomLinks links={roomState.links} token={session.token} onState={setRoomState} />
+            <NativeAudioPanel active={voiceStatus === "connected"} microphoneOn={microphoneOn} />
 
             <div className="room-grid">
               <section className="voice-panel" aria-labelledby="voice-title">
@@ -590,10 +594,23 @@ export default function App() {
                     <p className="section-label">Dengar bersama</p>
                     <h2 id="music-title">Lagu perjalanan</h2>
                   </div>
-                  {roomState.track && (
-                    <button className="text-button" type="button" onClick={removeTrack}>Hapus lagu</button>
-                  )}
                 </div>
+
+                <BitchordController
+                  inviteUrl={roomState.links.bitchord}
+                  displayName={session.name}
+                  token={session.token}
+                  onState={setRoomState}
+                />
+
+                <details className="local-audio-fallback">
+                  <summary><Icon name="upload" size={18} /> Audio file</summary>
+                  <div className="local-audio-content">
+                    {roomState.track && (
+                      <div className="local-audio-actions">
+                        <button className="text-button" type="button" onClick={removeTrack}>Hapus lagu</button>
+                      </div>
+                    )}
 
                 <audio
                   ref={audioRef}
@@ -688,6 +705,8 @@ export default function App() {
                   </div>
                 </div>
                 <p className="panel-footnote">Posisi sama. Volume diatur per HP.</p>
+                  </div>
+                </details>
               </section>
             </div>
 
@@ -701,6 +720,7 @@ export default function App() {
       <footer>
         <p>Jangan gunakan kontrol aplikasi saat kendaraan bergerak.</p>
       </footer>
+      <UpdateChecker />
     </div>
   );
 }

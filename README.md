@@ -1,6 +1,6 @@
 # Intercom
 
-MVP web app untuk voice room dan lagu sinkron bagi beberapa pengendara. Koneksi memakai internet, sehingga jarak tidak dibatasi Bluetooth. Aplikasi tetap bergantung pada kualitas sinyal masing-masing HP. Tidak ada batas dua peserta di kode, tetapi kapasitas praktis tetap bergantung pada VPS dan koneksi.
+MVP web app dan APK test Android untuk voice room, controller Bitchord Listen Together, dan lagu sinkron bagi beberapa pengendara. Koneksi memakai internet, sehingga jarak tidak dibatasi Bluetooth. Aplikasi tetap bergantung pada kualitas sinyal masing-masing HP. Tidak ada batas dua peserta di kode, tetapi kapasitas praktis tetap bergantung pada VPS dan koneksi.
 
 Arah visual: iOS-style mobility UI yang terang, tactile, dan mudah digunakan sesuai arahan owner pada 27 Desember 2026. Lihat `DESIGN.md` untuk design system dan alasannya.
 
@@ -14,8 +14,14 @@ Target domain, Coolify, APK Android, dan integrasi Bitchord didokumentasikan di 
 - Upload satu file audio per room dan unduh ke HP masing-masing.
 - Play, pause, dan seek yang disinkronkan lewat server.
 - Volume lokal untuk setiap HP.
-- Party link Bitchord yang dapat disimpan dan dibuka semua peserta.
-- Link Google Maps bersama, termasuk snapshot lokasi saat ini lewat geolocation.
+- Create party Bitchord dari card `Lagu perjalanan`, dengan invite yang otomatis dibagikan ke room.
+- Join party tanpa copy-paste, current track, play, pause, previous, next, seek, reconnect, dan leave.
+- Party link manual tetap tersedia sebagai fallback.
+- Audio Bitchord diputar oleh client Bitchord pada masing-masing HP, bukan di-stream oleh backend Intercom.
+- Link Google Maps bersama, termasuk snapshot lokasi saat ini lewat geolocation dan peluncuran aplikasi Maps di Android.
+- Loudspeaker serta mixer stream voice dan musik pada APK Android.
+- Foreground service microphone untuk mendukung call saat app berpindah ke background.
+- Popup update APK berdasarkan `public/app-update.json`.
 - Reconnect WebSocket otomatis dan penanganan autoplay browser.
 - Layout keyboard-accessible dan mobile dengan target sentuh minimal 44px.
 
@@ -155,9 +161,21 @@ File lagu diunggah sekali ke server dan diunduh melalui endpoint yang membutuhka
 
 LiveKit memakai `LIVEKIT_PUBLIC_URL` di browser, sedangkan backend hanya membuat access token menggunakan API key dan secret. Backend tidak perlu membuka koneksi keluar ke LiveKit untuk membuat token.
 
+## Bitchord Listen Together
+
+Backend party berjalan terpisah di `https://party.intercom.gravbox.art`. Agar browser Intercom dapat memakai REST dan WebSocket Bitchord, environment backend harus memuat origin exact berikut tanpa trailing slash:
+
+```dotenv
+JAM_ALLOWED_ORIGINS=https://intercom.gravbox.art
+```
+
+Intercom memakai `POST /api/parties`, `POST /api/parties/{code}/join`, dan WebSocket dengan subprotocol `bitchord.v1`. Token membership disimpan hanya di localStorage perangkat dan dikirim sebagai subprotocol token, tidak melalui URL atau room state. Invite code adalah satu-satunya data Bitchord yang dibroadcast ke peserta room.
+
+Bitchord membagikan metadata dan kontrol playback, bukan stream audio. Setiap rider tetap memerlukan client Bitchord serta akun atau sumber playback yang didukung client tersebut. Tombol `Buka audio Bitchord` membuka invite landing yang dapat meluncurkan aplikasi Android melalui `bitchord://party`.
+
 ## Batas MVP
 
-- Ini web app, belum APK Android native. Bisa dibungkus Capacitor pada tahap berikutnya jika diperlukan.
+- APK Android masih berupa debug/test build dan memuat web production melalui Capacitor `server.url`, bukan signed production package.
 - Sesi, peserta, metadata lagu, dan playback disimpan di memori. Restart backend mengharuskan masuk room dan upload lagu lagi.
 - Satu room menyimpan satu lagu, belum ada antrean playlist.
 - Belum ada push-to-talk atau indikator siapa yang sedang bicara.
@@ -168,7 +186,7 @@ LiveKit memakai `LIVEKIT_PUBLIC_URL` di browser, sedangkan backend hanya membuat
 
 ## Android APK
 
-Shell Android memakai Capacitor 9 dengan package ID `art.gravbox.intercom`. **Download APK test:** https://github.com/bopung/Intercom/releases/download/v0.1.1/intercom-v0.1.1-debug.apk
+Shell Android memakai Capacitor 9 dengan package ID `art.gravbox.intercom`. **Download APK test:** https://github.com/bopung/Intercom/releases/download/v0.1.2/intercom-v0.1.2-debug.apk
 
 Build debug ini memuat `https://intercom.gravbox.art` melalui `server.url` Capacitor. Opsi tersebut didokumentasikan Capacitor untuk live reload, bukan packaging production final, jadi APK ini harus diperlakukan sebagai build test.
 
@@ -184,9 +202,11 @@ Install ke device/emulator yang sudah terhubung:
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Manifest meminta `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS`, dan izin lokasi untuk Google Maps. Capacitor menangani runtime permission WebView hanya untuk trusted origin. Logo custom Intercom dipakai pada web, favicon, launcher, dan splash Android.
+Manifest meminta `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS`, izin lokasi untuk Google Maps, serta permission foreground service microphone. Plugin native `IntercomAudio` menyediakan loudspeaker, volume `STREAM_VOICE_CALL`, volume `STREAM_MUSIC`, dan foreground service dengan ongoing notification. Service dimulai saat voice tersambung dan izin mikrofon tersedia. Logo custom Intercom dipakai pada web, favicon, launcher, dan splash Android.
 
-Belum ada native foreground service untuk microphone. Screen lock, app switch, Bluetooth routing, dan penggunaan bersama Bitchord tetap wajib dites pada HP fisik.
+Screen lock, app switch, Bluetooth routing, kualitas loudspeaker, mixer bersama Bitchord, dan kelangsungan call tetap wajib dites pada HP fisik. Compile dan emulator tidak membuktikan routing audio helmet.
+
+Popup update mulai tersedia pada APK `0.1.2`. APK `0.1.1` belum memiliki checker, sehingga pengguna `0.1.1` perlu mendownload `0.1.2` dari link release. Update berikutnya dapat diumumkan dengan menaikkan `versionCode` pada `public/app-update.json` setelah APK release benar-benar tersedia.
 
 ## Test
 

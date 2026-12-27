@@ -36,7 +36,8 @@ body {
 button,
 input,
 label,
-a[href] {
+a[href],
+summary {
   cursor: pointer;
 }
 
@@ -62,7 +63,8 @@ a {
 
 button:focus-visible,
 input:focus-visible,
-a:focus-visible {
+a:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
@@ -887,6 +889,334 @@ footer p {
   border: 0;
 }
 
+.bitchord-controller {
+  margin-bottom: 18px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--canvas);
+}
+
+.bitchord-heading {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.bitchord-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.bitchord-heading > div {
+  min-width: 0;
+}
+
+.bitchord-heading h3,
+.bitchord-heading p {
+  margin: 0;
+}
+
+.bitchord-heading p {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.bitchord-status {
+  margin-left: auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #e5e5e9;
+  color: #424245;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.bitchord-status.online {
+  background: #edf8ef;
+  color: #0e612b;
+}
+
+.bitchord-empty {
+  margin-top: 16px;
+}
+
+.bitchord-empty p,
+.bitchord-track p,
+.bitchord-audio-note {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.bitchord-empty .compact-primary,
+.bitchord-open-client {
+  width: 100%;
+}
+
+.bitchord-live {
+  margin-top: 18px;
+}
+
+.bitchord-track {
+  min-height: 68px;
+}
+
+.bitchord-track h4 {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+  font-size: 1.02rem;
+}
+
+.bitchord-track p {
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.bitchord-transport {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 10px;
+  align-items: center;
+}
+
+.bitchord-play-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.bitchord-play-button:hover:not(:disabled) {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+}
+
+.bitchord-play-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.bitchord-play-button:disabled {
+  border-color: #d7d7db;
+  background: #d7d7db;
+  color: #424245;
+}
+
+.bitchord-seek {
+  margin-top: 14px;
+}
+
+.bitchord-seek > label {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.bitchord-seek > div {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 38px;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bitchord-seek input {
+  min-width: 0;
+}
+
+.bitchord-audio-note {
+  margin: 12px 0;
+}
+
+.bitchord-open-client {
+  text-decoration: none;
+}
+
+.bitchord-leave {
+  display: flex;
+  margin: 6px auto -8px;
+}
+
+.local-audio-fallback {
+  border-top: 1px solid var(--line);
+}
+
+.local-audio-fallback > summary {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 650;
+  list-style-position: inside;
+}
+
+.local-audio-fallback > summary:hover {
+  color: var(--accent-dark);
+}
+
+.local-audio-content {
+  padding-top: 8px;
+}
+
+.local-audio-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.native-audio-panel {
+  margin-bottom: 26px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+.native-audio-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+}
+
+.native-audio-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.background-label {
+  margin-left: auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #edf8ef;
+  color: #0e612b;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.native-audio-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.secondary-control {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.secondary-control:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.secondary-control.active {
+  border-color: #a8d5b4;
+  background: #edf8ef;
+  color: #0e612b;
+}
+
+.secondary-control:disabled {
+  background: #e5e5e9;
+  color: #5b6068;
+}
+
+.mixer-control {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.update-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.48);
+}
+
+.update-dialog {
+  position: relative;
+  width: min(430px, 100%);
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+}
+
+.update-dialog h2 {
+  margin: 14px 0 10px;
+}
+
+.update-dialog p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.update-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.update-icon {
+  color: var(--accent);
+}
+
+.update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+@media (max-width: 760px) {
+  .native-audio-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 940px) {
   .join-layout,
   .room-grid {
@@ -992,6 +1322,10 @@ footer p {
   .music-settings {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .bitchord-controller {
+    padding: 14px;
   }
 
   footer {

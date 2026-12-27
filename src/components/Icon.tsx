@@ -1,4 +1,4 @@
-export type IconName = "link" | "external" | "edit" | "locate" | "music" | "map" | "upload" | "close" | "check" | "users";
+export type IconName = "link" | "external" | "edit" | "locate" | "music" | "map" | "upload" | "close" | "check" | "users" | "speaker" | "previous" | "next" | "play" | "pause";
 
 type IconProps = {
   name: IconName;
@@ -18,6 +18,11 @@ export function Icon({ name, size = 20, className = "icon" }: IconProps) {
     close: <><path d="m6 6 12 12M18 6 6 18" /></>,
     check: <><path d="m5 12 4 4L19 6" /></>,
     users: <><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0" /><circle cx="17" cy="8" r="2" /><path d="M17 14a5 5 0 0 1 4 5" /></>,
+    speaker: <><path d="M4 9v6h4l5 4V5L8 9H4Z" /><path d="M16 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12" /></>,
+    previous: <><path d="M6 5v14" /><path d="m18 6-9 6 9 6Z" /></>,
+    next: <><path d="M18 5v14" /><path d="m6 6 9 6-9 6Z" /></>,
+    play: <path d="m8 5 11 7-11 7Z" />,
+    pause: <><path d="M8 5v14M16 5v14" /></>,
   }[name];
 
   return (

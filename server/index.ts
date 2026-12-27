@@ -41,7 +41,7 @@ app.use(helmet({
       styleSrc: ["'self'"],
       imgSrc: ["'self'", "data:"],
       mediaSrc: ["'self'", "blob:"],
-      connectSrc: ["'self'", "ws:", "wss:"],
+      connectSrc: ["'self'", "ws:", "wss:", "https://party.intercom.gravbox.art", "https://bitchord.kushagrasingh.in"],
       fontSrc: ["'self'"],
       objectSrc: ["'none'"],
       baseUri: ["'self'"],

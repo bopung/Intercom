@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent, type MouseEvent } from "react";
+import { AppLauncher } from "@capacitor/app-launcher";
 import { Browser } from "@capacitor/browser";
 import { Capacitor } from "@capacitor/core";
 import { apiRequest, type RoomState } from "../lib/api";
@@ -86,13 +87,22 @@ export function RoomLinks({ links, token, onState }: RoomLinksProps) {
     );
   }
 
-  async function openExternal(event: MouseEvent<HTMLAnchorElement>, url: string) {
+  async function openExternal(event: MouseEvent<HTMLAnchorElement>, kind: LinkKind, url: string) {
     if (!Capacitor.isNativePlatform()) return;
     event.preventDefault();
     try {
+      if (kind === "maps") {
+        try {
+          await AppLauncher.openUrl({ url });
+          return;
+        } catch {
+          await Browser.open({ url });
+          return;
+        }
+      }
       await Browser.open({ url });
     } catch {
-      setError("Link tidak dapat dibuka di perangkat ini.");
+      setError(kind === "maps" ? "Google Maps tidak dapat dibuka di perangkat ini." : "Bitchord tidak dapat dibuka di perangkat ini.");
     }
   }
 
@@ -106,7 +116,7 @@ export function RoomLinks({ links, token, onState }: RoomLinksProps) {
         <div className="room-link-row">
           <span className="room-link-icon"><Icon name="music" /></span>
           {links.bitchord ? (
-            <a className="room-link-main" href={links.bitchord} target="_blank" rel="noopener noreferrer" onClick={(event) => openExternal(event, links.bitchord!)}>
+            <a className="room-link-main" href={links.bitchord} target="_blank" rel="noopener noreferrer" onClick={(event) => openExternal(event, "bitchord", links.bitchord!)}>
               <span><strong>Bitchord</strong><small>Buka party musik</small></span>
               <Icon name="external" size={18} />
             </a>
@@ -124,8 +134,8 @@ export function RoomLinks({ links, token, onState }: RoomLinksProps) {
         <div className="room-link-row">
           <span className="room-link-icon"><Icon name="map" /></span>
           {links.maps ? (
-            <a className="room-link-main" href={links.maps} target="_blank" rel="noopener noreferrer" onClick={(event) => openExternal(event, links.maps!)}>
-              <span><strong>Google Maps</strong><small>Buka lokasi bersama</small></span>
+            <a className="room-link-main" href={links.maps} target="_blank" rel="noopener noreferrer" onClick={(event) => openExternal(event, "maps", links.maps!)}>
+              <span><strong>Google Maps</strong><small>Buka lokasi di aplikasi Maps</small></span>
               <Icon name="external" size={18} />
             </a>
           ) : (

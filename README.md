@@ -69,6 +69,17 @@ LIVEKIT_PUBLIC_URL=ws://localhost:7880
 
 Key tersebut hanya untuk pengembangan lokal. Jangan dipakai di server publik.
 
+## Deploy ke Coolify
+
+Gunakan build pack **Docker Compose** dan pilih `/docker-compose.coolify.yml`. File ini tidak menyertakan Caddy karena HTTPS dan WSS ditangani proxy Coolify. Service `app` memakai port internal `3000`, sedangkan LiveKit memakai `7880` untuk signaling serta `7881/TCP` dan `7882/UDP` untuk media.
+
+Isi `LIVEKIT_API_KEY` dan `LIVEKIT_API_SECRET` dengan secret acak melalui Environment Variables Coolify. Domain yang dipakai:
+
+- `app`: `https://intercom.gravbox.art`
+- `livekit`: `https://rtc.intercom.gravbox.art`
+
+Jangan menambahkan replica LiveKit tanpa arsitektur distributed. Backend party Bitchord dipasang sebagai aplikasi terpisah sesuai `docs/TARGET-ARCHITECTURE.md`.
+
 ## Deploy ke VPS
 
 ### Prasyarat

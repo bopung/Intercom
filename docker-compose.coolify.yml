@@ -1,0 +1,43 @@
+name: intercom
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATA_DIR: /data
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-30}
+      LIVEKIT_PUBLIC_URL: wss://${LIVEKIT_DOMAIN:-rtc.intercom.gravbox.art}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:?Set LIVEKIT_API_KEY in Coolify}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:?Set LIVEKIT_API_SECRET in Coolify}
+      ALLOWED_ORIGINS: https://${APP_DOMAIN:-intercom.gravbox.art}
+      TRUST_PROXY: "1"
+    volumes:
+      - app-data:/data
+    expose:
+      - "3000"
+    depends_on:
+      - livekit
+
+  livekit:
+    image: livekit/livekit-server:v1.14.1
+    restart: unless-stopped
+    environment:
+      LIVEKIT_CONFIG: |
+        port: 7880
+        rtc:
+          tcp_port: 7881
+          udp_port: 7882
+          use_external_ip: true
+        keys:
+          ${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}
+    expose:
+      - "7880"
+    ports:
+      - "7881:7881/tcp"
+      - "7882:7882/udp"
+
+volumes:
+  app-data:

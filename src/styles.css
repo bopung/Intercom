@@ -1189,6 +1189,39 @@ footer p {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
+.map-view-label,
+.conditions-map-actions,
+.traffic-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.map-view-label {
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.conditions-map-actions {
+  gap: 8px;
+}
+
+.traffic-link {
+  min-height: 44px;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.traffic-link:hover {
+  background: var(--accent-soft);
+}
+
 .map-view,
 .traffic-map {
   display: block;
@@ -1534,8 +1567,7 @@ footer p {
     border-radius: 18px;
   }
 
-  .map-view,
-  .traffic-map {
+  .map-view {
     height: 280px;
   }
 

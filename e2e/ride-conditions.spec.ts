@@ -30,9 +30,11 @@ test("location, map, traffic, weather, and rain notifications work on mobile and
   await expect(page.getByText(/75% peluang hujan/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Google Maps.*Buka lokasi di aplikasi Maps/ })).toHaveAttribute("href", "https://www.google.com/maps?q=-6.200000,106.800000");
 
-  await page.getByRole("button", { name: "Traffic", exact: true }).click();
-  await expect(page.getByTitle("Google Maps traffic di lokasi bersama")).toHaveAttribute("src", /layer=traffic/);
-  await page.getByRole("button", { name: "Peta", exact: true }).click();
+  const trafficPopupPromise = page.waitForEvent("popup");
+  await page.getByRole("link", { name: "Traffic", exact: true }).click();
+  const trafficPopup = await trafficPopupPromise;
+  await expect.poll(() => trafficPopup.url()).toContain("data=!5m1!1e1");
+  await trafficPopup.close();
   await expect(page.getByRole("region", { name: "Peta lokasi bersama" })).toBeVisible();
 
   await page.getByRole("button", { name: "Aktifkan notif hujan" }).click();

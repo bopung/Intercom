@@ -31,7 +31,6 @@ export function RideConditionsPanel({ mapsUrl, token, onState }: Props) {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [refreshIndex, setRefreshIndex] = useState(0);
-  const [mapMode, setMapMode] = useState<"map" | "traffic">("map");
   const [notificationBusy, setNotificationBusy] = useState(false);
   const notificationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -130,7 +129,7 @@ export function RideConditionsPanel({ mapsUrl, token, onState }: Props) {
   async function openTraffic(event: MouseEvent<HTMLAnchorElement>) {
     if (!Capacitor.isNativePlatform() || !coordinates) return;
     event.preventDefault();
-    const url = `https://www.google.com/maps?q=${coordinates.latitude},${coordinates.longitude}&layer=traffic`;
+    const url = trafficUrl;
     try {
       try {
         await AppLauncher.openUrl({ url });
@@ -144,7 +143,7 @@ export function RideConditionsPanel({ mapsUrl, token, onState }: Props) {
 
   const rainAlert = weather ? nextRainAlert(weather) : null;
   const trafficUrl = coordinates
-    ? `https://www.google.com/maps?q=${coordinates.latitude},${coordinates.longitude}&z=14&output=embed&layer=traffic`
+    ? `https://www.google.com/maps/@${coordinates.latitude},${coordinates.longitude},14z/data=!5m1!1e1`
     : "";
 
   return (
@@ -175,28 +174,18 @@ export function RideConditionsPanel({ mapsUrl, token, onState }: Props) {
         <div className="conditions-layout">
           <div className="conditions-map">
             <div className="conditions-map-tools">
-              <div className="map-mode" role="group" aria-label="Mode peta">
-                <button type="button" aria-pressed={mapMode === "map"} className={mapMode === "map" ? "active" : ""} onClick={() => setMapMode("map")}>Peta</button>
-                <button type="button" aria-pressed={mapMode === "traffic"} className={mapMode === "traffic" ? "active" : ""} onClick={() => setMapMode("traffic")}>Traffic</button>
+              <span className="map-view-label"><Icon name="map" size={18} /> Peta</span>
+              <div className="conditions-map-actions">
+                <a className="traffic-link" href={trafficUrl} target="_blank" rel="noopener noreferrer" onClick={openTraffic}>
+                  Traffic <Icon name="external" size={16} />
+                </a>
+                <a className="icon-button" href={trafficUrl} target="_blank" rel="noopener noreferrer" aria-label="Buka traffic di Google Maps" onClick={openTraffic}>
+                  <Icon name="external" size={18} />
+                </a>
               </div>
-              <a className="icon-button" href={`https://www.google.com/maps?q=${coordinates.latitude},${coordinates.longitude}&layer=traffic`} target="_blank" rel="noopener noreferrer" aria-label="Buka traffic di Google Maps" onClick={openTraffic}>
-                <Icon name="external" size={18} />
-              </a>
             </div>
-            {mapMode === "map" ? (
-              <MapView coordinates={coordinates} />
-            ) : (
-              <iframe
-                className="traffic-map"
-                src={trafficUrl}
-                width="600"
-                height="320"
-                loading="lazy"
-                title="Google Maps traffic di lokasi bersama"
-                referrerPolicy="no-referrer"
-              />
-            )}
-            <p className="map-attribution">Traffic visual dari Google Maps, bukan alert macet otomatis.</p>
+            <MapView coordinates={coordinates} />
+            <p className="map-attribution">Traffic dibuka di Google Maps, bukan alert macet otomatis.</p>
           </div>
 
           <article className="weather-widget" aria-labelledby="weather-title">

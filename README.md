@@ -178,7 +178,7 @@ Bitchord membagikan metadata dan kontrol playback, bukan stream audio. Setiap ri
 
 ## Kondisi perjalanan
 
-Peta interaktif memakai Leaflet dan tile OpenStreetMap dengan attribution. Traffic visual memakai Google Maps embed tanpa menyimpan API key. Cuaca dan peluang hujan memakai Open-Meteo, dengan rain alert pada jam pertama yang memiliki probabilitas minimal 50 persen dalam 12 jam. APK menjadwalkan alert melalui local notification, sedangkan browser hanya saat aplikasi terbuka.
+Peta interaktif memakai Leaflet dan tile OpenStreetMap dengan attribution. Traffic dibuka melalui URL Google Maps dengan layer traffic aktif, tanpa menyimpan API key. Cuaca dan peluang hujan memakai Open-Meteo, dengan rain alert pada jam pertama yang memiliki probabilitas minimal 50 persen dalam 12 jam. APK menjadwalkan alert melalui local notification, sedangkan browser hanya saat aplikasi terbuka.
 
 **Belum ada alert macet otomatis.** Fitur tersebut memerlukan provider traffic real-time dan tujuan rute. Tombol traffic membuka visual resmi Google Maps, tetapi aplikasi tidak mengarang status kemacetan atau estimasi kedatangannya.
 
@@ -195,7 +195,7 @@ Peta interaktif memakai Leaflet dan tile OpenStreetMap dengan attribution. Traff
 
 ## Android APK
 
-Shell Android memakai Capacitor 9 dengan package ID `art.gravbox.intercom`. **Download APK test:** https://github.com/bopung/Intercom/releases/download/v0.1.5/intercom-v0.1.5-debug.apk
+Shell Android memakai Capacitor 9 dengan package ID `art.gravbox.intercom`. **Download APK test:** https://github.com/bopung/Intercom/releases/download/v0.1.6/intercom-v0.1.6-debug.apk
 
 Build debug ini memuat `https://intercom.gravbox.art` melalui `server.url` Capacitor. Opsi tersebut didokumentasikan Capacitor untuk live reload, bukan packaging production final, jadi APK ini harus diperlakukan sebagai build test. Gunakan JDK 21 saat menjalankan build Android, misalnya dengan mengatur `JAVA_HOME` ke instalasi JDK 21 pada mesin kamu.
 

@@ -42,7 +42,6 @@ app.use(helmet({
       imgSrc: ["'self'", "data:", "https://tile.openstreetmap.org"],
       mediaSrc: ["'self'", "blob:"],
       connectSrc: ["'self'", "ws:", "wss:", "https://party.intercom.gravbox.art", "https://bitchord.kushagrasingh.in", "https://api.open-meteo.com"],
-      frameSrc: ["https://www.google.com"],
       fontSrc: ["'self'"],
       objectSrc: ["'none'"],
       baseUri: ["'self'"],

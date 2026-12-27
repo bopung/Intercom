@@ -1,6 +1,6 @@
 # Delivery Gate
 
-Status: PASS for the Intercom 0.1.5 web UI, ride conditions, automated tests, and Android release-candidate build. Production rollout and physical phone, helmet, Bluetooth, screen-lock, and real riding audio behavior remain separate checks and are not claimed as passing.
+Status: PASS for the Intercom 0.1.6 web UI, ride conditions, automated tests, and Android release-candidate build. Production rollout and physical phone, helmet, Bluetooth, screen-lock, and real riding audio behavior remain separate checks and are not claimed as passing.
 
 ## Evidence
 
@@ -12,7 +12,7 @@ Status: PASS for the Intercom 0.1.5 web UI, ride conditions, automated tests, an
 - Bitchord preflight from `https://intercom.gravbox.art`: HTTP 204 with the exact allowed origin, methods, and headers.
 - `npm audit --omit=dev`: 0 vulnerabilities.
 - `npm run build`: passed. The lazy-loaded LiveKit chunk is 568.49 kB and triggers Vite's size warning; no runtime performance score is claimed.
-- Android `./gradlew assembleDebug`: passed with Java 21. APK metadata is version `0.1.5`, `versionCode 6`, package `art.gravbox.intercom`.
+- Android `./gradlew assembleDebug`: passed with Java 21. APK metadata is version `0.1.6`, `versionCode 7`, package `art.gravbox.intercom`.
 - Android emulator install: passed with the expected microphone and foreground-service permissions.
 - Coolify deployment of commit `2116919`: Success. Production health and update metadata returned version `0.1.3`, `versionCode 4`.
 - Production smoke test: real LiveKit remote audio, two-rider Bitchord create/share/join, current track, play, pause, next, seek, mobile 390px layout, and zero console errors passed.

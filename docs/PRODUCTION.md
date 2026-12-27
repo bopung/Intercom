@@ -39,7 +39,16 @@ Resource Coolify terpisah sudah dibuat:
 - `JAM_PUBLIC_ORIGIN=https://party.intercom.gravbox.art`
 - `JAM_TRUST_PROXY=true`
 
-Status: belum divalidasi sebagai deployment selesai. Browser admin Coolify mengalami timeout saat cleanup domain dan deployment lanjutan. Jangan menganggap party backend live sebelum `/healthz` lolos dengan sertifikat valid.
+- Build/start command dan healthcheck tersebut sudah digunakan pada deployment commit `7709344e7a1210945693155a7d61649e04b7bb0e`.
+
+Status: production selesai dan tervalidasi.
+
+- `/healthz` mengembalikan `ok:true` dengan server timestamp.
+- `/api/time` mengembalikan server timestamp.
+- Create party, join dari device test kedua, invite landing dengan deep link server custom, dan leave cleanup semuanya PASS.
+- Healthcheck diaktifkan ke `/healthz`, interval 30 detik.
+- Rolling update selesai dan container baru berstatus healthy.
+- Test memakai identitas test sementara dan sudah dibersihkan. Penggunaan lewat APK Bitchord dengan sign-in YouTube Music/Google tetap perlu dicoba di HP nyata.
 
 ## Auto-deploy
 

@@ -1,6 +1,6 @@
 # Delivery Gate
 
-Status: PASS for the Intercom 0.1.7 owner-directed priority layout, automated tests, and Android release-candidate build. Physical phone, helmet, Bluetooth, and real riding audio behavior remain unverified and are not claimed as passing.
+Status: PASS for the Intercom 0.1.7 production rollout and owner-directed priority layout. Physical phone, helmet, Bluetooth, and real riding audio behavior remain unverified and are not claimed as passing. Physical phone, helmet, Bluetooth, and real riding audio behavior remain unverified and are not claimed as passing.
 
 ## Evidence
 
@@ -14,15 +14,15 @@ Status: PASS for the Intercom 0.1.7 owner-directed priority layout, automated te
 - `npm run build`: passed. The lazy-loaded LiveKit chunk is 568.49 kB and triggers Vite's size warning; no runtime performance score is claimed.
 - Android `./gradlew assembleDebug`: passed with Java 21. APK metadata is version `0.1.7`, `versionCode 8`, package `art.gravbox.intercom`.
 - Android emulator install: passed with the expected microphone and foreground-service permissions.
-- Coolify deployment of commit `1249cb8`: Success. Production health and update metadata returned version `0.1.6`, `versionCode 7`.
+- Coolify deployment of commit `e317dbc`: Success. Production health and update metadata returned version `0.1.7`, `versionCode 8`.
 - Production smoke test: real LiveKit remote audio, two-rider Bitchord create/share/join, current track, play, pause, next, seek, real Open-Meteo data, Leaflet map, external Google traffic handoff, mobile 390px layout, and zero console errors passed.
 - Earlier real update flow: installed APK `0.1.2` displayed the `0.1.3` popup, `Download update` opened the external browser, and installing the newer APK removed the popup.
 - APK `0.1.6` native checks: adaptive launcher icon visible in blue, battery optimization prompt accepted, rain alert scheduled and retained after swipe close, and foreground microphone service remained active after swipe close. Leaving the room stopped background audio state.
-- Public APK download: HTTP 200 with SHA-256 `8343639ace7291cb3b0eb9dc895dbbc4fd1eb40ecd46ceef65463ebc5d5f2e5f`.
+- Public APK download: HTTP 200 with SHA-256 `9027e9d0e44e93016cada684304e48ae12446577193ff497fc03f6968509f0f8`.
 - Ride conditions: location permission, Leaflet/OpenStreetMap, external Google traffic handoff, Open-Meteo refresh, rain notifications, and responsive layouts passed browser regression tests.
 - Visual review: 390px mobile and 1440px desktop Bitchord controller screenshots inspected, with no clipping or horizontal overflow.
 - Contrast: nine current text/background combinations measured; the lowest ratio is 4.78:1, above the 4.5:1 normal-text requirement.
-- Priority layout regression: measured section order is Voice, Bitchord, Maps, Link manual, Weather, with Native Audio after Weather on Android. Existing voice, Bitchord, Maps, and notification flows passed.
+- Priority layout production proof: Voice, Bitchord, Maps, Link manual, Weather measured in the requested order, with real voice, map, and weather data, no mobile overflow, and zero console errors.
 
 ## Hard Gate
 

@@ -107,10 +107,10 @@ export function RoomLinks({ links, token, onState }: RoomLinksProps) {
   }
 
   return (
-    <section className="room-links" aria-labelledby="shared-links-title">
+    <section className="room-links" aria-labelledby="manual-links-title">
       <div className="room-links-heading">
         <Icon name="link" size={18} />
-        <h2 id="shared-links-title">Link bersama</h2>
+        <h2 id="manual-links-title">Link manual</h2>
       </div>
       <div className="room-links-grid">
         <div className="room-link-row">
@@ -135,7 +135,7 @@ export function RoomLinks({ links, token, onState }: RoomLinksProps) {
           <span className="room-link-icon"><Icon name="map" /></span>
           {links.maps ? (
             <a className="room-link-main" href={links.maps} target="_blank" rel="noopener noreferrer" onClick={(event) => openExternal(event, "maps", links.maps!)}>
-              <span><strong>Google Maps</strong><small>Buka lokasi di aplikasi Maps</small></span>
+              <span><strong>Google Maps</strong><small>Buka link manual</small></span>
               <Icon name="external" size={18} />
             </a>
           ) : (

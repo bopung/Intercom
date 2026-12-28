@@ -395,11 +395,12 @@ main {
   transform: scale(0.97);
 }
 
-.room-grid {
+.primary-room-stack {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 26px;
   align-items: start;
+  margin-bottom: 26px;
 }
 
 .voice-panel,
@@ -1086,6 +1087,53 @@ footer p {
   justify-content: flex-end;
 }
 
+.map-google-link {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.map-google-link strong {
+  flex: 0 0 auto;
+}
+
+.map-google-link span {
+  min-width: 0;
+  flex: 1;
+}
+
+.map-google-link:hover {
+  background: #dcecff;
+}
+
+.weather-title-block {
+  flex: 1;
+}
+
+.weather-title-block .section-label {
+  margin-bottom: 4px;
+}
+
+.weather-title-block h2 {
+  font-size: 1.35rem;
+}
+
+.weather-widget-standalone {
+  margin-top: 16px;
+}
+
+.weather-empty {
+  margin-top: 16px;
+}
+
 .ride-conditions {
   margin-bottom: 26px;
   padding: 18px;
@@ -1297,7 +1345,7 @@ footer p {
   line-height: 1;
 }
 
-.weather-current h4,
+.weather-current h3,
 .weather-current p {
   margin: 0;
 }
@@ -1484,9 +1532,7 @@ footer p {
 }
 
 @media (max-width: 940px) {
-  .join-layout,
-  .room-grid,
-  .conditions-layout {
+  .join-layout {
     grid-template-columns: 1fr;
   }
 

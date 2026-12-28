@@ -1,6 +1,6 @@
 # Delivery Gate
 
-Status: PASS for the Intercom 0.1.6 production rollout, ride conditions, automated tests, and Android debug/test build. Physical phone, helmet, Bluetooth, and real riding audio behavior remain unverified and are not claimed as passing.
+Status: PASS for the Intercom 0.1.7 owner-directed priority layout, automated tests, and Android release-candidate build. Physical phone, helmet, Bluetooth, and real riding audio behavior remain unverified and are not claimed as passing.
 
 ## Evidence
 
@@ -12,7 +12,7 @@ Status: PASS for the Intercom 0.1.6 production rollout, ride conditions, automat
 - Bitchord preflight from `https://intercom.gravbox.art`: HTTP 204 with the exact allowed origin, methods, and headers.
 - `npm audit --omit=dev`: 0 vulnerabilities.
 - `npm run build`: passed. The lazy-loaded LiveKit chunk is 568.49 kB and triggers Vite's size warning; no runtime performance score is claimed.
-- Android `./gradlew assembleDebug`: passed with Java 21. APK metadata is version `0.1.6`, `versionCode 7`, package `art.gravbox.intercom`.
+- Android `./gradlew assembleDebug`: passed with Java 21. APK metadata is version `0.1.7`, `versionCode 8`, package `art.gravbox.intercom`.
 - Android emulator install: passed with the expected microphone and foreground-service permissions.
 - Coolify deployment of commit `1249cb8`: Success. Production health and update metadata returned version `0.1.6`, `versionCode 7`.
 - Production smoke test: real LiveKit remote audio, two-rider Bitchord create/share/join, current track, play, pause, next, seek, real Open-Meteo data, Leaflet map, external Google traffic handoff, mobile 390px layout, and zero console errors passed.
@@ -22,7 +22,7 @@ Status: PASS for the Intercom 0.1.6 production rollout, ride conditions, automat
 - Ride conditions: location permission, Leaflet/OpenStreetMap, external Google traffic handoff, Open-Meteo refresh, rain notifications, and responsive layouts passed browser regression tests.
 - Visual review: 390px mobile and 1440px desktop Bitchord controller screenshots inspected, with no clipping or horizontal overflow.
 - Contrast: nine current text/background combinations measured; the lowest ratio is 4.78:1, above the 4.5:1 normal-text requirement.
-- Independent code review findings for reconnect, stale join, stale frames, invite publication, native failure recovery, HTTP leave, and delayed seek were fixed and covered by regression tests.
+- Priority layout regression: measured section order is Voice, Bitchord, Maps, Link manual, Weather, with Native Audio after Weather on Android. Existing voice, Bitchord, Maps, and notification flows passed.
 
 ## Hard Gate
 

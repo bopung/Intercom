@@ -10,7 +10,8 @@ import { NativeAudioPanel } from "./components/NativeAudioPanel";
 import { UpdateChecker } from "./components/UpdateChecker";
 import { BitchordController } from "./components/BitchordController";
 
-const RideConditionsPanel = lazy(() => import("./components/RideConditionsPanel").then((module) => ({ default: module.RideConditionsPanel })));
+const LocationMapPanel = lazy(() => import("./components/LocationMapPanel").then((module) => ({ default: module.LocationMapPanel })));
+const WeatherPanel = lazy(() => import("./components/WeatherPanel").then((module) => ({ default: module.WeatherPanel })));
 
 type VoiceStatus = "disabled" | "connecting" | "connected" | "disconnected" | "error";
 type SocketStatus = "connecting" | "online" | "offline";
@@ -534,13 +535,7 @@ export default function App() {
               <button className="text-button" type="button" onClick={leaveRoom}>Keluar room</button>
             </div>
 
-            <RoomLinks links={roomState.links} token={session.token} onState={setRoomState} />
-            <Suspense fallback={<section className="ride-conditions"><p className="muted-copy">Menyiapkan peta dan cuaca.</p></section>}>
-              <RideConditionsPanel mapsUrl={roomState.links.maps} token={session.token} onState={setRoomState} />
-            </Suspense>
-            <NativeAudioPanel active={voiceStatus === "connected"} microphoneOn={microphoneOn} />
-
-            <div className="room-grid">
+            <div className="primary-room-stack">
               <section className="voice-panel" aria-labelledby="voice-title">
                 <div className="panel-heading">
                   <div>
@@ -714,6 +709,15 @@ export default function App() {
                 </details>
               </section>
             </div>
+
+            <Suspense fallback={<section className="ride-conditions"><p className="muted-copy">Menyiapkan peta.</p></section>}>
+              <LocationMapPanel mapsUrl={roomState.links.maps} token={session.token} onState={setRoomState} />
+            </Suspense>
+            <RoomLinks links={roomState.links} token={session.token} onState={setRoomState} />
+            <Suspense fallback={<section className="ride-conditions"><p className="muted-copy">Menyiapkan cuaca.</p></section>}>
+              <WeatherPanel mapsUrl={roomState.links.maps} />
+            </Suspense>
+            <NativeAudioPanel active={voiceStatus === "connected"} microphoneOn={microphoneOn} />
 
             {socketStatus === "offline" && (
               <p className="offline-banner" role="alert">Koneksi room terputus. Aplikasi mencoba tersambung kembali. Berhenti di tempat aman sebelum memeriksa HP.</p>

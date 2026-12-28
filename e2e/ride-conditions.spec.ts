@@ -28,6 +28,14 @@ test("location, map, traffic, weather, and rain notifications work on mobile and
   await expect(page.getByRole("heading", { name: "Hujan", exact: true })).toBeVisible();
   await expect(page.getByText("29°", { exact: true })).toBeVisible();
   await expect(page.getByText(/75% peluang hujan/)).toBeVisible();
+  const cardOrder = await page.evaluate(() =>
+    ["voice-title", "music-title", "maps-panel-title", "manual-links-title", "weather-title"].map((id) => {
+      const section = document.getElementById(id)?.closest("section");
+      if (!section) throw new Error(`Missing section for ${id}`);
+      return section.getBoundingClientRect().top + window.scrollY;
+    }),
+  );
+  expect(cardOrder).toEqual([...cardOrder].sort((a, b) => a - b));
   await expect(page.getByRole("link", { name: /Google Maps.*Buka lokasi di aplikasi Maps/ })).toHaveAttribute("href", "https://www.google.com/maps?q=-6.200000,106.800000");
 
   const trafficPopupPromise = page.waitForEvent("popup");
